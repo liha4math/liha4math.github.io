@@ -17,7 +17,8 @@
 --t:light-dark(#1f63d6,#6ea8ff);--sc:light-dark(#1f9e86,#4fd1b6);--ss:light-dark(#6a5fd0,#a29af2);--sb:light-dark(#d4528a,#f08bb2);--sg:light-dark(#666,#a0a0a0);--h:light-dark(#e2580f,#ff9a5c);--a:light-dark(#7d7d7d,#a3a3a3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--ff);letter-spacing:-.005em;word-break:keep-all;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--ff);letter-spacing:-.005em;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.nb{white-space:nowrap}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
 .num{font-family:var(--ff);font-weight:800;font-variant-numeric:tabular-nums}
 main{border-top:6px solid var(--ink)}
@@ -93,7 +94,7 @@ details.sub>summary h3{margin:0}
 .stog{font-size:13px;font-weight:600;border:1.5px solid var(--c);color:var(--c);border-radius:16px;padding:4px 12px;white-space:nowrap}
 .stog::after{content:"▼ 펼치기"}details.sub[open]>summary .stog::after{content:"▲ 접기"}
 details.sub[open]{padding-bottom:12px}
-#gText{word-break:keep-all;overflow-wrap:break-word}
+#gText{word-break:keep-all;overflow-wrap:anywhere}
 .done{font-weight:600;color:var(--c);white-space:nowrap}
 h3{font-size:18px;margin:30px 0 8px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -376,6 +377,19 @@ for(let w=0;w<5;w++){
  out+='</div>';
 }
 document.getElementById('cal').innerHTML=out;
+const nbEsc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// 줄바꿈 묶음: 날짜·시각(+요일 괄호, 예: 12/24(목), 13:10~14:00)과 '여는 괄호+뒤 두 글자'는 한 줄에서 갈라지지 않게
+const NBRE=()=>/[(\[<{](?:\d+(?:[\/:~]\d+)+(?:\([^)\s]{1,2}\))?|[^\s)\]>}]{0,2})|\d+(?:[\/:~]\d+)+(?:\([^)\s]{1,2}\))?/g;
+const nbWrap=t=>{let h='',last=0,m;const re=NBRE();
+ while((m=re.exec(t))){h+=nbEsc(t.slice(last,m.index))+'<span class="nb">'+nbEsc(m[0])+'</span>';last=m.index+m[0].length}
+ return h+nbEsc(t.slice(last))};
+// 페이지의 표·목록 글에도 같은 묶음을 적용한다 (아이폰 사파리에서 괄호·날짜가 줄 끝에서 갈라지는 문제)
+const nbDom=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,.nb,#bot,#tourGuide,#welcome,textarea')?NodeFilter.FILTER_REJECT:(NBRE().test(n.textContent)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP)});
+ const list=[];let n;while((n=w.nextNode()))list.push(n);
+ for(const tn of list){const t=tn.textContent,f=document.createDocumentFragment(),re=NBRE();let last=0,m;
+  while((m=re.exec(t))){if(m.index>last)f.appendChild(document.createTextNode(t.slice(last,m.index)));const sp=document.createElement('span');sp.className='nb';sp.textContent=m[0];f.appendChild(sp);last=m.index+m[0].length}
+  if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));tn.replaceWith(f)}};
+nbDom(document.body);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let hereT;
 document.addEventListener('click',e=>{
@@ -595,8 +609,9 @@ const show=i=>{
  if(TOUR[i].act==='here'){const row=tgt();if(row){row.closest('details').open=true;row.classList.add('here')}}
  const el=tgt();
  document.getElementById('gStep').textContent=`${i+1} / ${TOUR.length} · ${TOUR[i].head}`;
- // 휴대폰에서 '(' '<' '[' 가 줄 끝에 홀로 남지 않게: 여는 괄호 뒤에서는 줄을 바꾸지 않는다(U+2060)
- document.getElementById('gText').textContent=TOUR[i].t.replace(/([(<\[{])/g,'$1\u2060').replace(/(\d)([\/:~])(?=\d)/g,'$1\u2060$2\u2060'); // 12/24, 13:10~14:00 같은 날짜·시각도 중간에서 끊기지 않게
+ // 줄바꿈 정리(아이폰 사파리 포함): 날짜·시각(12/24, 13:10~14:00)과 '여는 괄호+뒤 두 글자'를
+ // 줄이 바뀌지 않는 묶음(span.nb)으로 감싸서, 괄호가 줄 끝에 혼자 남거나 날짜가 갈라지지 않게 한다.
+ document.getElementById('gText').innerHTML=nbWrap(TOUR[i].t);
  document.getElementById('gPrev').disabled=i===0;
  document.getElementById('gNext').textContent=i===TOUR.length-1?'끝':'다음';
  guide.classList.remove('spin');void guide.offsetWidth;guide.classList.add('spin');
