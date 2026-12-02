@@ -508,6 +508,9 @@ const TXT={
  22:'과목들이 학점반영·마감을 마치면 교과학습발달상황을 학생부에 반영해요.'
 };
 const ORDER={t:[1,5,6,11,13,15,16,17,19],h:[2,10,12],a:[3,4,7,8,9,14,18,20,21,22]};
+// 담당자 일은 누가 하는지(최성보·성적·학생부)를 제목에 붙인다. 달력 자료(EV)의 넷째 칸이 담당 구분.
+const SUBNAME={c:'최성보',s:'성적',b:'학생부'};
+const SUBOF={};for(const list of Object.values(EV))for(const [n,,,sub] of list)if(sub)SUBOF[n]=[...sub].map(k=>SUBNAME[k]).join('·')+'담당';
 const mkTour=r=>{
  const T=[{sel:'.legend',head:'시작',t:`${RN[r]} 선생님 일만 진하게 보이게 해 두었어요. 칸 색은 하는 사람을 나타내요. 파랑은 교과, 주황은 담임, 회색은 담당자예요.${r==='a'?' 담당자 일은 번호 색으로 나눠요. 청록은 최성보, 보라는 성적, 분홍은 학생부예요.':''} 이제 할 일을 순서대로 짚어 드릴게요.`}];
  for(const n of ORDER[r]){
@@ -515,7 +518,7 @@ const mkTour=r=>{
   const d=el.closest('.day').querySelector('.num').textContent;
   let t=TXT[n];
   const first=n===ORDER[r][0];
-  T.push({sel:`#cal [data-n="${n}"]`,head:`${n}번 · ${d}${n===11?'~1/5':''}`,t:t+(n===15||(r!=='t'&&ORDER[r].find(x=>x>=15)===n)?' 굵은 선 아래 일은 꼭 정해진 날짜에 하고, 미리 하지 마세요.':'')+(first?' 그리고 이 칸은 누를 수 있는 단추예요!':'')});
+  T.push({sel:`#cal [data-n="${n}"]`,head:`${n}번 · ${d}${n===11?'~1/5':''}`,t:(r==='a'&&SUBOF[n]?`(${SUBOF[n]}) `:'')+t+(n===15||(r!=='t'&&ORDER[r].find(x=>x>=15)===n)?' 굵은 선 아래 일은 꼭 정해진 날짜에 하고, 미리 하지 마세요.':'')+(first?' 그리고 이 칸은 누를 수 있는 단추예요!':'')});
   if(first)T.push({sel:`tr:has(#${GO[n]})`,act:'here',head:'달력 칸을 누르면',t:'달력의 할 일 칸을 누르면 이렇게 아래 표의 그 줄로 내려와서 빨간 화살표(➜)로 알려 줘요. 여기서 어디서·어떻게 하는지 보고, 마치면 체크 칸에 체크해요. 이제 다시 달력으로 올라가 다음 할 일을 볼게요.'});
  }
  T.push({sel:`${SEC[r]} summary`,head:'자세한 안내',t:`할 일마다 어디서 어떻게 하는지는 아래 ${RN[r]}용 안내 표에 있어요. 여기를 누르면 안내를 접고 펼 수 있어요.`},
@@ -562,7 +565,7 @@ const hm=(h,mi)=>{h=+h;const ap=h>=12?'오후 ':'';h=h>12?h-12:h;return `${ap}${
 const SAYFIX=[['(추가학습)',' 추가학습 '],['학기별과목마감','학기별 과목마감'],['리로에 서명을 받고, 전화·구두로 한 번 더 확인해요. (담당자의 요청이 있는 경우)','담당자의 요청이 있는 경우, 리로에 서명을 받고 전화나 구두로 한 번 더 확인해요.']];
 // 번호는 '한 번'이 아니라 '일 번'으로 읽히게 한자어 숫자 글자로 바꾼다 (예: 1번→일번, 22번→이십이번)
 const SINO=n=>{const d=['','일','이','삼','사','오','육','칠','팔','구'];n=+n;if(n<10)return d[n];const t=Math.floor(n/10),o=n%10;return (t>1?d[t]:'')+'십'+d[o]};
-const spoken=t=>SAYFIX.reduce((x,[a,b])=>x.split(a).join(b),t).replace(/(\d{1,2})번/g,(m,n)=>SINO(n)+'번')
+const spoken=t=>SAYFIX.reduce((x,[a,b])=>x.split(a).join(b),t).replace(/(\d{1,2})번/g,(m,n)=>SINO(n)+'번').replace(/\(([^)]*?)담당\)\s*/g,'$1 담당 일이에요. ')
  .replace(/\s*\(➜\)/g,'').replace(/[➜↓▶✓]/g,'')
  .replace(/(\d{1,2})\/(\d{1,2})~(\d{1,2})(?![\/\d])/g,'$1월 $2일부터 $3일')
  .replace(/(\d{1,2}):(\d{2})\s*~\s*(\d{1,2}):(\d{2})/g,(m,a,b,c,d)=>`${hm(a,b)}부터 ${(+a>=12)===(+c>=12)?hm(c,d).replace('오후 ',''):hm(c,d)}까지`)
