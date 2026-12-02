@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최성보 연수 퀴즈 — 보장이와 8문제</title>
+<style>
+:root{--ink:#1f2933;--quiet:#5f6b7a;--rule:#dde2e8;--bg:#fff;--soft:#f6f7f9;--p:#7c5cd6;--pd:#4b3596;--ok:#1f8a4c;--okbg:#e6f6ec;--no:#c0392b;--nobg:#fdecea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--soft);color:var(--ink);line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:22px 20px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.owl{width:64px;height:64px;flex:none}
+h1{font-size:1.35rem;margin:0;line-height:1.3}
+.sub{margin:2px 0 0;color:var(--quiet);font-size:.95rem}
+.bar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:var(--p);width:0;transition:width .3s}
+.qn{font-size:.9rem;font-weight:700;color:var(--p)}
+.q{font-size:1.2rem;font-weight:700;margin:4px 0 16px;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:1.02rem;padding:13px 14px;border:2px solid var(--rule);border-radius:12px;background:#fff;color:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--p)}
+.opt:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.why{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);display:none}
+.why.on{display:block}
+.why b{display:block;margin-bottom:2px}
+.nav{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{font:inherit;font-weight:700;font-size:1rem;padding:11px 22px;border-radius:24px;border:2px solid var(--pd);background:var(--p);color:#fff;cursor:pointer}
+.btn:hover{background:var(--pd)}
+.btn[hidden]{display:none}
+.end{text-align:center}
+.end .owl{width:110px;height:110px;margin:0 auto}
+.score{font-size:2.6rem;font-weight:800;margin:6px 0 0;color:var(--pd)}
+.badge{display:inline-block;margin:12px 0 4px;padding:10px 18px;border-radius:14px;font-weight:800;font-size:1.15rem}
+.badge.full{background:#fff4cc;border:2px solid #e0b000}
+.badge.try{background:var(--soft);border:2px solid var(--rule)}
+.stamp{color:var(--quiet);font-size:.9rem}
+.again{margin-top:18px}
+footer{margin-top:24px;font-size:.85rem;color:var(--quiet);text-align:center}
+footer a{color:var(--quiet)}
+.kogl{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}.kogl img{display:block;height:auto}.kogl p{margin:0}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="card" id="app" aria-live="polite"></div>
+<footer><a href="../">← 최성보 안내로 돌아가기</a><div class="kogl"><img src="../../../assets/kogl-type0.png" width="143" height="51" alt="공공누리 제0유형: 공공저작물 자유이용허락"><p>본 저작물은 "공공누리" <b>제0유형 : 자유 이용</b> 조건에 따라 이용할 수 있습니다.</p></div></footer>
+</main>
+<script>
+const OWL=`<svg class="owl" viewBox="0 0 80 80" aria-hidden="true"><path d="M15 52 q-7 9 1 17 q5-8 5-15Z" fill="#6a4bc4" stroke="#4b3596" stroke-width="2" stroke-linejoin="round"/><path d="M65 52 q7 9 -1 17 q-5-8 -5-15Z" fill="#6a4bc4" stroke="#4b3596" stroke-width="2" stroke-linejoin="round"/><ellipse cx="40" cy="48" rx="26" ry="27" fill="#7c5cd6" stroke="#4b3596" stroke-width="2.5"/><ellipse cx="40" cy="57" rx="16" ry="15" fill="#efe9ff"/><path d="M33 53 q3 3 6 0 M41 53 q3 3 6 0 M37 60 q3 3 6 0" stroke="#b9a8ee" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32 74 l-2 4 M34 74 v4 M36 74 l2 4 M44 74 l-2 4 M46 74 v4 M48 74 l2 4" stroke="#ffb020" stroke-width="2" stroke-linecap="round"/><rect x="29" y="21" width="22" height="8" rx="2" fill="#2b2f45"/><path d="M14 20 L40 10 L66 20 L40 30Z" fill="#2b2f45" stroke="#1b1e2e" stroke-width="1.5" stroke-linejoin="round"/><path d="M40 20 L58 24 L58 31" stroke="#ffb020" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="58" cy="33" r="2.6" fill="#ffb020"/><circle cx="30" cy="40" r="9" fill="#fff" stroke="#4b3596" stroke-width="2"/><circle cx="31" cy="41" r="4" fill="#2b2f45"/><circle cx="32.5" cy="39.5" r="1.3" fill="#fff"/><circle cx="50" cy="40" r="9" fill="#fff" stroke="#4b3596" stroke-width="2"/><circle cx="49" cy="41" r="4" fill="#2b2f45"/><circle cx="50.5" cy="39.5" r="1.3" fill="#fff"/><path d="M37 47 L43 47 L40 53Z" fill="#ffb020" stroke="#d98a00" stroke-width="1" stroke-linejoin="round"/><circle cx="20" cy="49" r="2.6" fill="#ffb3c7" opacity=".85"/><circle cx="60" cy="49" r="2.6" fill="#ffb3c7" opacity=".85"/></svg>`;
+// 문제는 최성보 안내 앱(2026학년도 2학기) 내용에서 뽑았다. a = 정답 번호(0부터).
+const Q=[
+ {q:'예방지도 출석부는 언제까지, 어떻게 제출할까요?',o:['12/16(수)까지 메신저로 교수연구부에 제출','12/24(목)까지 리로로 제출','1/11(월)에 나이스에 입력','학관위 심의 때 종이로 제출'],a:0,w:'12/16(수)까지 교사별 파일을 메신저로 교수연구부에 보내요. 보내기 전에 대상 학생이 모두 들어갔는지 한 번 더 확인해요.'},
+ {q:'12/24(목) 대상자 확인은 나이스 어디에서 할까요?',o:['[과목별출결관리] 화면에서 학기별 마감','[최소성취수준보장지도(추가학습)대상자] 탭의 성취율 현황·과목별출결현황 버튼','[성적산출마감관리]에서 전체마감','[학교생활기록부] 반영 화면'],a:1,w:'[최소성취수준보장지도(추가학습)대상자] 탭에서 {지필/수행 학업 성취율 현황}·{과목별출결현황} 버튼으로 확인해요. 성적 담당의 성적산출 전체마감(12/23) 뒤에 확인해요.'},
+ {q:'12/24 대상자 확인 때 아직 누르면 안 되는 단추는?',o:['과목별출결현황','지필/수행 학업 성취율 현황','대상자가져오기','조회'],a:2,w:'<대상자가져오기>는 1/11(월)에 한 번만 눌러요. 미리 누르면 안 돼요.'},
+ {q:'보충지도·추가학습 기간과 방법으로 맞는 것은?',o:['12/22~12/24, 온라인만 가능','12/29(화)~1/5(화), 보충지도는 대면 1회 이상','1/5~1/11, 대면 3회 이상','방학 내내, 방법 제한 없음'],a:1,w:'12/29(화)부터 1/5(화)까지예요. 보충지도는 대면 1회 이상, 추가학습은 온라인 과제도 가능해요.'},
+ {q:'1/5(화) 교과 선생님의 학기별 과목출결마감 시간은?',o:['오전 9시~10시','12시~13시','13:10~14:00','16시 이후 아무 때나'],a:2,w:'학급담임이 13시까지 교시·일·월 출결을 마감하면, 교과 선생님은 13:10~14:00에 강의실별 <학기별과목마감>을 해요.'},
+ {q:'1/11(월) 나이스 이수처리 순서로 맞는 것은?',o:['마감 → 이수관리 → 대상자가져오기','대상자가져오기 → 예외처리 → 이수관리(참여시수) → 학점반영·마감','이수관리 → 대상자가져오기 → 마감','예외처리 → 마감 → 대상자가져오기'],a:1,w:'[최소성취수준보장지도(추가학습)대상자] 탭의 <대상자가져오기>부터 예외처리, 참여시수 입력, 학점반영·마감 순서로 해요.'},
+ {q:'대상자가 한 명도 없는 강의실은 어떻게 할까요?',o:['아무것도 안 해도 된다','담당자에게 알리기만 한다','<학점반영> → <마감>을 꼭 한다','다음 학기에 처리한다'],a:2,w:'대상자가 없어도 <학점반영> → <마감>을 꼭 해요. 안 하면 그 과목이 학생부에 나오지 않아요.'},
+ {q:'4학점 과목에서 이수로 인정받으려면 보충지도·추가학습에 몇 시수 이상 참여해야 할까요?',o:['4시수','6시수','8시수','12시수'],a:2,w:'운영은 학점 × 3시수(12시수), 이수는 그중 2/3 이상(= 학점 × 2시수)이라 8시수 이상이에요. 참여시수만 맞게 넣으면 이수 여부는 자동으로 정해져요.'}
+];
+const app=document.getElementById('app');let i=0,score=0;
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function start(){i=0;score=0;show()}
+function show(){
+ const it=Q[i];
+ app.innerHTML=`<div class="top">${OWL}<div><h1>보장이와 최성보 퀴즈</h1><p class="sub">2026학년도 2학기 · 모두 ${Q.length}문제</p></div></div>
+ <div class="bar" aria-hidden="true"><i style="width:${i/Q.length*100}%"></i></div>
+ <div class="qn">${i+1} / ${Q.length}</div><div class="q">${esc(it.q)}</div>
+ <div class="opts">${it.o.map((t,k)=>`<button type="button" class="opt" data-k="${k}">${k+1}. ${esc(t)}</button>`).join('')}</div>
+ <div class="why" id="why"></div>
+ <div class="nav"><button type="button" class="btn" id="next" hidden>${i===Q.length-1?'결과 보기':'다음 문제'}</button></div>`;
+ for(const b of app.querySelectorAll('.opt'))b.addEventListener('click',()=>pick(+b.dataset.k));
+ document.getElementById('next').addEventListener('click',()=>{i++;i<Q.length?show():end()});
+ app.querySelector('.opt').focus({preventScroll:true});
+}
+function pick(k){
+ const it=Q[i],bs=app.querySelectorAll('.opt');
+ for(const b of bs)b.disabled=true;
+ bs[it.a].classList.add('ok');
+ const right=k===it.a;if(right)score++;else bs[k].classList.add('no');
+ const w=document.getElementById('why');w.innerHTML=`<b>${right?'정답이에요! 🎉':'아쉬워요. 정답은 '+(it.a+1)+'번이에요.'}</b>${esc(it.w)}`;w.classList.add('on');
+ const n=document.getElementById('next');n.hidden=false;n.focus();
+}
+function end(){
+ const full=score===Q.length,d=new Date();
+ const stamp=`${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+ app.innerHTML=`<div class="end">${OWL}
+ <div class="score">${score} / ${Q.length}</div>
+ <div class="badge ${full?'full':'try'}">${full?'🎁 만점! 이 화면을 보여 주시고 선물 받아 가세요':'조금만 더! 다시 풀어 보세요'}</div>
+ <div class="stamp">${stamp}</div>
+ <div class="again"><button type="button" class="btn" id="again">다시 풀기</button></div></div>`;
+ document.getElementById('again').addEventListener('click',start);
+}
+start();
+</script>
+</body>
+</html>
