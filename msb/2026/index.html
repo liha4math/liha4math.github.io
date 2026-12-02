@@ -565,12 +565,16 @@ const spoken=t=>SAYFIX.reduce((x,[a,b])=>x.split(a).join(b),t)
  .replace(/까지에 /g,' 사이에 ').replace(/학관위/g,'학업성적관리위원회').replace(/가통/g,'가정통신문')
  .replace(/\s*,\s*,/g,',').replace(/\s{2,}/g,' ').trim();
 // 문장 단위로 나눠 차례로 읽는다 (쉼이 자연스러워지고, 긴 글이 중간에 끊기는 크롬 문제도 막는다)
+const RATE=1.1; // 말 빠르기(선생님 요청: 1.1배)
 const say=i=>{if(!SS||!voiceOn)return;hush();const tok=++sayTok;const st=TOUR[i];
- const parts=spoken(`${st.head}. ${st.t}`).split(/(?<=[.!?])\s+/).filter(x=>x.trim());
- const next=k=>{if(tok!==sayTok||k>=parts.length)return;const u=new SpeechSynthesisUtterance(parts[k]);u.lang='ko-KR';if(KO)u.voice=KO;
-  const natural=KO&&/natural|neural|online/i.test(KO.name);u.rate=natural?1:0.95;u.pitch=natural?1:1.05;
-  u.onend=()=>setTimeout(()=>next(k+1),120);u.onerror=()=>{};try{SS.speak(u)}catch(e){}};
- setTimeout(()=>next(0),60)};
+ // '시작'·'마지막' 같은 제목은 소리 내지 않고, 번호 제목(예: 1번, 12월 16일)만 읽는다
+ const parts=spoken(/^\d/.test(st.head)?`${st.head}. ${st.t}`:st.t).split(/(?<=[.!?])\s+/).filter(x=>x.trim());
+ // 문장들을 한꺼번에 줄 세워 두면 엔진이 제 호흡으로 이어 읽어서, 사이사이 어색한 멈춤이 줄어든다
+ setTimeout(()=>{if(tok!==sayTok)return;
+  const natural=KO&&/natural|neural|online/i.test(KO.name);
+  for(const t of parts){const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(KO)u.voice=KO;
+   u.rate=natural?RATE:RATE*0.95;u.pitch=1;u.onerror=()=>{};try{SS.speak(u)}catch(e){}}
+ },60)};
 if(!SS)vBtn.hidden=true;else setV(voiceOn);
 vBtn.addEventListener('click',()=>setV(!voiceOn));
 const show=i=>{
