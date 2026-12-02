@@ -153,8 +153,11 @@ footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--rule);margin
 .g-nav .voice{padding:0 12px;font-weight:600}.g-nav .voice[aria-pressed=false]{color:var(--quiet);text-decoration:line-through}
 .g-nav .skip{margin-right:auto;border:0;color:var(--quiet);font-weight:400;text-decoration:underline;padding:0 4px}
 .g-nav button:focus-visible{outline:3px solid var(--t);outline-offset:2px}
-.welcome{left:50%;bottom:24px;transform:translateX(-50%)}
+.welcome{left:50%;top:50%;transform:translate(-50%,-50%)}
 .welcome.on{display:block}
+.wel-back{position:fixed;inset:0;z-index:31;display:none;background:rgba(10,10,10,.45)}
+.wel-back.on{display:block}
+body.wel-open{overflow:hidden}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.roles button{font:700 15px var(--ff);min-height:48px;border-radius:12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--ink);cursor:pointer}.roles button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .roles [data-tour=t]{--c:var(--t)}.roles [data-tour=h]{--c:var(--h)}.roles [data-tour=a]{--c:var(--a)}
 .spin .cheki{animation:spin .7s ease-out}
@@ -178,6 +181,8 @@ footer{color:var(--quiet);font-size:13px;border-top:1px solid var(--rule);margin
 main{padding-bottom:96px}
 @media(max-width:600px){.sublg{margin-left:0}.bot{right:8px;left:8px;width:auto;bottom:76px}.bot-btn span{display:none}.bot-btn{padding:0 7px}}
 @media(prefers-reduced-motion:reduce){.chip{transition:none}tr.here td:first-child::before,li.here::before{animation:none}}
+.kogl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.kogl img{display:block;height:auto}.kogl p{margin:0;font-size:.85rem;color:#52606d}
+body>footer,footer{padding-bottom:84px}
 </style>
 </head>
 <body>
@@ -304,7 +309,7 @@ main{padding-bottom:96px}
   </ul>
   <button type="button" class="reset" id="reset">내 체크 표시 모두 지우기</button>
  </section>
- <footer>작성 2026.12.1. · 문의: 교수연구부 이하연 · 체크 표시는 이 기기의 브라우저에만 저장돼요.</footer>
+ <footer>작성 2026.12.1. · 문의: 교수연구부 이하연 · 체크 표시는 이 기기의 브라우저에만 저장돼요.<div class="kogl"><a href="https://www.kogl.or.kr/" target="_blank" rel="noopener"><img src="../../assets/kogl-type0.png" width="143" height="51" alt="공공누리 제0유형: 공공저작물 자유이용허락"></a><p>본 저작물은 "공공누리" <b>제0유형 : 자유 이용</b> 조건에 따라 이용할 수 있습니다.</p></div></footer>
 </main>
 <div class="zoom" id="zoom" role="dialog" aria-label="그림 크게 보기"><img alt=""><button type="button" aria-label="닫기">×</button></div>
 <div class="tour-block" aria-hidden="true"></div>
@@ -313,7 +318,8 @@ main{padding-bottom:96px}
  <div class="g-head"><svg class="cheki" viewBox="0 0 80 80" aria-hidden="true"><path d="M15 52 q-7 9 1 17 q5-8 5-15Z" fill="#6a4bc4" stroke="#4b3596" stroke-width="2" stroke-linejoin="round"/><path d="M65 52 q7 9 -1 17 q-5-8 -5-15Z" fill="#6a4bc4" stroke="#4b3596" stroke-width="2" stroke-linejoin="round"/><ellipse cx="40" cy="48" rx="26" ry="27" fill="#7c5cd6" stroke="#4b3596" stroke-width="2.5"/><ellipse cx="40" cy="57" rx="16" ry="15" fill="#efe9ff"/><path d="M33 53 q3 3 6 0 M41 53 q3 3 6 0 M37 60 q3 3 6 0" stroke="#b9a8ee" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32 74 l-2 4 M34 74 v4 M36 74 l2 4 M44 74 l-2 4 M46 74 v4 M48 74 l2 4" stroke="#ffb020" stroke-width="2" stroke-linecap="round"/><rect x="29" y="21" width="22" height="8" rx="2" fill="#2b2f45"/><path d="M14 20 L40 10 L66 20 L40 30Z" fill="#2b2f45" stroke="#1b1e2e" stroke-width="1.5" stroke-linejoin="round"/><path d="M40 20 L58 24 L58 31" stroke="#ffb020" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="58" cy="33" r="2.6" fill="#ffb020"/><circle cx="30" cy="40" r="9" fill="#fff" stroke="#4b3596" stroke-width="2"/><circle cx="31" cy="41" r="4" fill="#2b2f45"/><circle cx="32.5" cy="39.5" r="1.3" fill="#fff"/><circle cx="50" cy="40" r="9" fill="#fff" stroke="#4b3596" stroke-width="2"/><circle cx="49" cy="41" r="4" fill="#2b2f45"/><circle cx="50.5" cy="39.5" r="1.3" fill="#fff"/><path d="M37 47 L43 47 L40 53Z" fill="#ffb020" stroke="#d98a00" stroke-width="1" stroke-linejoin="round"/><circle cx="20" cy="49" r="2.6" fill="#ffb3c7" opacity=".85"/><circle cx="60" cy="49" r="2.6" fill="#ffb3c7" opacity=".85"/></svg><div><small id="gStep"></small><p id="gText"></p></div></div>
  <div class="g-nav"><button type="button" class="skip" id="gEnd">둘러보기 끝내기</button><button type="button" class="voice" id="gVoice" aria-pressed="true">소리 켜짐</button><button type="button" id="gPrev">이전</button><button type="button" class="go" id="gNext">다음</button></div>
 </section>
-<section class="welcome" id="welcome" role="dialog" aria-label="안내 도우미 인사">
+<div class="wel-back" id="welBack" aria-hidden="true"></div>
+<section class="welcome" id="welcome" aria-modal="true" role="dialog" aria-label="안내 도우미 인사">
  <div class="g-head"><svg class="cheki" viewBox="0 0 80 80" aria-hidden="true"><path d="M15 52 q-7 9 1 17 q5-8 5-15Z" fill="#6a4bc4" stroke="#4b3596" stroke-width="2" stroke-linejoin="round"/><path d="M65 52 q7 9 -1 17 q-5-8 -5-15Z" fill="#6a4bc4" stroke="#4b3596" stroke-width="2" stroke-linejoin="round"/><ellipse cx="40" cy="48" rx="26" ry="27" fill="#7c5cd6" stroke="#4b3596" stroke-width="2.5"/><ellipse cx="40" cy="57" rx="16" ry="15" fill="#efe9ff"/><path d="M33 53 q3 3 6 0 M41 53 q3 3 6 0 M37 60 q3 3 6 0" stroke="#b9a8ee" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M32 74 l-2 4 M34 74 v4 M36 74 l2 4 M44 74 l-2 4 M46 74 v4 M48 74 l2 4" stroke="#ffb020" stroke-width="2" stroke-linecap="round"/><rect x="29" y="21" width="22" height="8" rx="2" fill="#2b2f45"/><path d="M14 20 L40 10 L66 20 L40 30Z" fill="#2b2f45" stroke="#1b1e2e" stroke-width="1.5" stroke-linejoin="round"/><path d="M40 20 L58 24 L58 31" stroke="#ffb020" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="58" cy="33" r="2.6" fill="#ffb020"/><circle cx="30" cy="40" r="9" fill="#fff" stroke="#4b3596" stroke-width="2"/><circle cx="31" cy="41" r="4" fill="#2b2f45"/><circle cx="32.5" cy="39.5" r="1.3" fill="#fff"/><circle cx="50" cy="40" r="9" fill="#fff" stroke="#4b3596" stroke-width="2"/><circle cx="49" cy="41" r="4" fill="#2b2f45"/><circle cx="50.5" cy="39.5" r="1.3" fill="#fff"/><path d="M37 47 L43 47 L40 53Z" fill="#ffb020" stroke="#d98a00" stroke-width="1" stroke-linejoin="round"/><circle cx="20" cy="49" r="2.6" fill="#ffb3c7" opacity=".85"/><circle cx="60" cy="49" r="2.6" fill="#ffb3c7" opacity=".85"/></svg><div><small>보장이</small><p>안녕하세요! 최성보 안내 도우미 <b>보장이</b>예요. <b>어떤 선생님이세요?</b> 고르시면 선생님 할 일을 중심으로 사용법을 한 바퀴 보여 드릴게요.</p></div></div>
  <div class="roles"><button type="button" data-tour="t">교과교사</button><button type="button" data-tour="h">학급담임</button><button type="button" data-tour="a">담당자</button></div>
  <div class="g-nav"><button type="button" class="skip" id="wNo">괜찮아요, 그냥 볼게요</button></div>
@@ -508,7 +514,12 @@ const mkTour=r=>{
   {sel:'#botBtn',head:'마지막',t:'궁금한 게 생기면 언제든 저를 눌러 물어보세요. 둘러보기도 다시 볼 수 있어요!'});
  return T};
 let TOUR=mkTour('t');
-const ring=document.getElementById('tourRing'),guide=document.getElementById('tourGuide'),wel=document.getElementById('welcome');
+const ring=document.getElementById('tourRing'),guide=document.getElementById('tourGuide'),wel=document.getElementById('welcome'),welBack=document.getElementById('welBack');
+// 인사 창: 열려 있는 동안만 뒤를 어둡게 하고 스크롤을 잠근다. 바깥을 누르거나 Esc면 닫는다.
+const welOpen=()=>{wel.classList.add('on','wave');welBack.classList.add('on');document.body.classList.add('wel-open')};
+const welClose=(seen)=>{wel.classList.remove('on');welBack.classList.remove('on');document.body.classList.remove('wel-open');if(seen){try{localStorage.setItem('msb-tour','1')}catch(e){}}};
+welBack.addEventListener('click',()=>welClose(true));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&wel.classList.contains('on'))welClose(true)});
 let si=-1;
 const tgt=()=>document.querySelector(TOUR[si].sel);
 const place=()=>{
@@ -547,17 +558,17 @@ const show=i=>{
  say(i);
 };
 const endTour=()=>{si=-1;hush();for(const x of document.querySelectorAll('.here'))x.classList.remove('here');document.body.classList.remove('tour-on');try{localStorage.setItem('msb-tour','1')}catch(e){}botBtn.focus({preventScroll:true})};
-const startTour=(r)=>{r=r||document.body.dataset.role||'t';TOUR=mkTour(r);setRole(r,true);wel.classList.remove('on');openBot(false);document.body.classList.add('tour-on');show(0)};
+const startTour=(r)=>{r=r||document.body.dataset.role||'t';TOUR=mkTour(r);setRole(r,true);welClose(false);openBot(false);document.body.classList.add('tour-on');show(0)};
 document.getElementById('gNext').addEventListener('click',()=>si<TOUR.length-1?show(si+1):endTour());
 document.getElementById('gPrev').addEventListener('click',()=>si>0&&show(si-1));
 document.getElementById('gEnd').addEventListener('click',endTour);
 addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
 addEventListener('keydown',e=>{if(si<0)return;if(e.key==='Escape')endTour();else if(e.key==='ArrowRight')document.getElementById('gNext').click();else if(e.key==='ArrowLeft')document.getElementById('gPrev').click()});
-document.getElementById('tourTop').addEventListener('click',()=>{wel.classList.add('on','wave');wel.querySelector('[data-tour]').focus({preventScroll:true})});
+document.getElementById('tourTop').addEventListener('click',()=>{welOpen();wel.querySelector('[data-tour]').focus({preventScroll:true})});
 for(const x of document.querySelectorAll('[data-tour]'))x.addEventListener('click',()=>startTour(x.dataset.tour));
-document.getElementById('wNo').addEventListener('click',()=>{wel.classList.remove('on');try{localStorage.setItem('msb-tour','1')}catch(e){}});
+document.getElementById('wNo').addEventListener('click',()=>welClose(true));
 let seen=null;try{seen=localStorage.getItem('msb-tour')}catch(e){}
-if(!seen){wel.classList.add('on','wave')}
+if(!seen){welOpen()}
 
 
 }
