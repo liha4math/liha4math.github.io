@@ -93,6 +93,7 @@ details.sub>summary h3{margin:0}
 .stog{font-size:13px;font-weight:600;border:1.5px solid var(--c);color:var(--c);border-radius:16px;padding:4px 12px;white-space:nowrap}
 .stog::after{content:"▼ 펼치기"}details.sub[open]>summary .stog::after{content:"▲ 접기"}
 details.sub[open]{padding-bottom:12px}
+#gText{word-break:keep-all;overflow-wrap:break-word}
 .done{font-weight:600;color:var(--c);white-space:nowrap}
 h3{font-size:18px;margin:30px 0 8px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -594,7 +595,8 @@ const show=i=>{
  if(TOUR[i].act==='here'){const row=tgt();if(row){row.closest('details').open=true;row.classList.add('here')}}
  const el=tgt();
  document.getElementById('gStep').textContent=`${i+1} / ${TOUR.length} · ${TOUR[i].head}`;
- document.getElementById('gText').textContent=TOUR[i].t;
+ // 휴대폰에서 '(' '<' '[' 가 줄 끝에 홀로 남지 않게: 여는 괄호 뒤에서는 줄을 바꾸지 않는다(U+2060)
+ document.getElementById('gText').textContent=TOUR[i].t.replace(/([(<\[{])/g,'$1\u2060');
  document.getElementById('gPrev').disabled=i===0;
  document.getElementById('gNext').textContent=i===TOUR.length-1?'끝':'다음';
  guide.classList.remove('spin');void guide.offsetWidth;guide.classList.add('spin');
