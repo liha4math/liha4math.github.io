@@ -186,6 +186,16 @@ body.wel-open{overflow:hidden}
 .roles button{font-weight:700;font-size:16px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.g-head .cheki{animation:none}}
+@media(max-width:600px){
+ .tour-guide{width:auto;right:8px;left:8px!important;padding:10px 12px 8px;border-width:2.5px;border-radius:14px;transition:top .3s}
+ .tour-guide .g-head{gap:8px;align-items:flex-start}
+ .tour-guide .g-head .cheki{width:44px;height:44px;margin:0;animation:none}
+ .tour-guide .g-head small{font-size:12px;padding:2px 8px;margin-bottom:4px}
+ .tour-guide .g-head p{font-size:14.5px;line-height:1.5;max-height:32vh;overflow:auto}
+ .tour-guide .g-nav{gap:4px;margin-top:8px}
+ .tour-guide .g-nav button{min-height:36px;padding:0 10px;font-size:13px;white-space:nowrap;border-radius:18px}
+ .tour-guide .g-nav .skip{padding:0 2px;font-size:12.5px}
+}
 main{padding-bottom:96px}
 @media(max-width:600px){.sublg{margin-left:0}.bot{right:8px;left:8px;width:auto;bottom:76px}.bot-btn span{display:none}.bot-btn{padding:0 7px}}
 @media(prefers-reduced-motion:reduce){.chip{transition:none}tr.here td:first-child::before,li.here::before{animation:none}}
@@ -556,6 +566,7 @@ const place=()=>{
  const t=Math.max(4,r.top-p),l=Math.max(4,r.left-p),b=Math.min(vh-4,r.bottom+p),rt=Math.min(vw-4,r.right+p);
  Object.assign(ring.style,{top:t+'px',left:l+'px',width:Math.max(0,rt-l)+'px',height:Math.max(0,b-t)+'px'});
  const gw=guide.offsetWidth,gh=guide.offsetHeight,up=(t+b)/2<vh/2;
+ if(vw<=600){guide.style.top=((t+b)/2>vh*.6?10:Math.max(8,vh-gh-10))+'px';return} // 휴대폰: 안내창은 아래에 고정(짚는 곳이 아래쪽이면 위로)
  const gy=up?(b+12+gh<vh?b+12:vh-gh-12):(t-12-gh>0?t-12-gh:12);
  const gx=Math.min(Math.max(12,l),vw-gw-12);
  guide.style.top=gy+'px';guide.style.left=gx+'px';
@@ -615,7 +626,9 @@ const show=i=>{
  document.getElementById('gPrev').disabled=i===0;
  document.getElementById('gNext').textContent=i===TOUR.length-1?'끝':'다음';
  guide.classList.remove('spin');void guide.offsetWidth;guide.classList.add('spin');
- if(el){const big=el.offsetHeight>innerHeight*.6;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:big?'start':'center'})}
+ if(el){if(innerWidth<=600){ // 휴대폰: 짚는 곳을 화면 위쪽에 두어 아래 안내창에 가리지 않게
+  scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-72),behavior:reduce?'auto':'smooth'})}
+  else{const big=el.offsetHeight>innerHeight*.6;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:big?'start':'center'})}}
  place();setTimeout(place,350);setTimeout(place,700);
  document.getElementById('gNext').focus({preventScroll:true});
  say(i);
