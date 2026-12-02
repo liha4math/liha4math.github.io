@@ -574,7 +574,7 @@ const spoken=t=>SAYFIX.reduce((x,[a,b])=>x.split(a).join(b),t)
  .replace(/까지에 /g,' 사이에 ').replace(/학관위/g,'학업성적관리위원회').replace(/가통/g,'가정통신문')
  .replace(/\s*,\s*,/g,',').replace(/\s{2,}/g,' ').trim();
 // 문장 단위로 나눠 차례로 읽는다 (쉼이 자연스러워지고, 긴 글이 중간에 끊기는 크롬 문제도 막는다)
-const RATE=1.1; // 말 빠르기(선생님 요청: 1.1배)
+const RATE=1.05; // 말 빠르기(선생님 요청: 1.1배 → 조금 느리게 1.05배)
 const say=i=>{if(!SS||!voiceOn)return;hush();const tok=++sayTok;const st=TOUR[i];
  // '시작'·'마지막' 같은 제목은 소리 내지 않고, 번호 제목(예: 1번, 12월 16일)만 읽는다
  const parts=spoken(/^\d/.test(st.head)?`${st.head}. ${st.t}`:st.t).split(/(?<=[.!?])\s+/).filter(x=>x.trim());
