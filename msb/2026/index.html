@@ -547,7 +547,10 @@ const pickVoice=()=>{try{
 }catch(e){}};
 if(SS){pickVoice();try{SS.addEventListener('voiceschanged',pickVoice)}catch(e){SS.onvoiceschanged=pickVoice}}
 let sayTok=0;
-const hush=()=>{sayTok++;try{SS&&SS.cancel()}catch(e){}};
+// 미리 녹음한 보장이 목소리(MeloTTS, voice/ 폴더). 문장이 녹음에 없으면 브라우저 목소리로 읽는다.
+let VM={},CLIP=null;
+fetch('voice/manifest.json').then(r=>r.ok?r.json():{}).then(j=>{VM=j||{}}).catch(()=>{});
+const hush=()=>{sayTok++;try{SS&&SS.cancel()}catch(e){}if(CLIP){try{CLIP.pause()}catch(e){}CLIP=null}};
 // 화면 글을 말로 읽기 좋게 바꾼다 (날짜·시각·기호·괄호)
 const hm=(h,mi)=>{h=+h;const ap=h>=12?'오후 ':'';h=h>12?h-12:h;return `${ap}${h}시${mi&&mi!=='00'?' '+(+mi)+'분':''}`};
 const SAYFIX=[['리로에 서명을 받고, 전화·구두로 한 번 더 확인해요. (담당자의 요청이 있는 경우)','담당자의 요청이 있는 경우, 리로에 서명을 받고 전화나 구두로 한 번 더 확인해요.']];
@@ -565,13 +568,19 @@ const spoken=t=>SAYFIX.reduce((x,[a,b])=>x.split(a).join(b),t)
  .replace(/까지에 /g,' 사이에 ').replace(/학관위/g,'학업성적관리위원회').replace(/가통/g,'가정통신문')
  .replace(/\s*,\s*,/g,',').replace(/\s{2,}/g,' ').trim();
 // 문장 단위로 나눠 차례로 읽는다 (쉼이 자연스러워지고, 긴 글이 중간에 끊기는 크롬 문제도 막는다)
-const say=i=>{if(!SS||!voiceOn)return;hush();const tok=++sayTok;const st=TOUR[i];
+const say=i=>{if(!voiceOn||(!SS&&!Object.keys(VM).length))return;hush();const tok=++sayTok;const st=TOUR[i];
  const parts=spoken(`${st.head}. ${st.t}`).split(/(?<=[.!?])\s+/).filter(x=>x.trim());
- const next=k=>{if(tok!==sayTok||k>=parts.length)return;const u=new SpeechSynthesisUtterance(parts[k]);u.lang='ko-KR';if(KO)u.voice=KO;
+ const pre=k=>{if(VM[parts[k]]){const a=new Audio('voice/'+VM[parts[k]]);a.preload='auto';return a}return null};
+ let nextClip=pre(0);
+ const next=k=>{if(tok!==sayTok||k>=parts.length)return;
+  const a=nextClip;nextClip=pre(k+1);
+  if(a){CLIP=a;let fell=false;const fb=()=>{if(fell)return;fell=true;if(CLIP===a)CLIP=null;speak(k)};a.onended=()=>{if(CLIP===a)CLIP=null;next(k+1)};a.onerror=fb;a.play().catch(fb);return}
+  speak(k)};
+ const speak=k=>{if(tok!==sayTok)return;if(!SS){next(k+1);return}const u=new SpeechSynthesisUtterance(parts[k]);u.lang='ko-KR';if(KO)u.voice=KO;
   const natural=KO&&/natural|neural|online/i.test(KO.name);u.rate=natural?1:0.95;u.pitch=natural?1:1.05;
   u.onend=()=>setTimeout(()=>next(k+1),120);u.onerror=()=>{};try{SS.speak(u)}catch(e){}};
  setTimeout(()=>next(0),60)};
-if(!SS)vBtn.hidden=true;else setV(voiceOn);
+setV(voiceOn);
 vBtn.addEventListener('click',()=>setV(!voiceOn));
 const show=i=>{
  si=i;for(const x of document.querySelectorAll('.here'))x.classList.remove('here');clearTimeout(hereT);
