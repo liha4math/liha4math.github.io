@@ -87,6 +87,12 @@ summary h2 em{font-style:normal;color:var(--c)}
 summary .lead{grid-column:1;color:var(--quiet);font-size:15px}
 summary .tog{grid-row:1/span 2;grid-column:2;font-size:14px;font-weight:600;border:1.5px solid var(--c);color:var(--c);border-radius:20px;padding:6px 14px;white-space:nowrap}
 summary .tog::after{content:" 펼치기"}details[open] summary .tog::after{content:" 접기"}
+details.sub{border:1.5px solid var(--rule);border-radius:10px;margin:22px 0 0;padding:0 14px}
+details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+details.sub>summary h3{margin:0}
+.stog{font-size:13px;font-weight:600;border:1.5px solid var(--c);color:var(--c);border-radius:16px;padding:4px 12px;white-space:nowrap}
+.stog::after{content:"▼ 펼치기"}details.sub[open]>summary .stog::after{content:"▲ 접기"}
+details.sub[open]{padding-bottom:12px}
 .done{font-weight:600;color:var(--c);white-space:nowrap}
 h3{font-size:18px;margin:30px 0 8px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -219,7 +225,7 @@ body>footer,footer{padding-bottom:84px}
     <tr><td>1/11(월)</td><td><label class="task"><input type="checkbox" id="t6"><span>학점반영 → 마감</span></label></td><td><button type="button" class="jump" data-jump="s4" data-mark="s4">↓ 나이스 이수처리 순서 4.번</button></td></tr>
    </tbody>
   </table>
-  <h3 id="attend-check">과목별 출결현황 확인 방법 (예방지도 명단 작성)</h3>
+  <details class="sub" id="attend-box"><summary><h3 id="attend-check">과목별 출결현황 확인 방법 (예방지도 명단 작성)</h3><span class="stog" aria-hidden="true"></span></summary>
   <p>예방지도 명단을 만들 때와 12/23~24 대상자를 확인할 때 이 화면을 봐요.</p>
   <ol class="steps">
    <li id="ac1"><b>메뉴 열기</b> — 나이스 [교과담임] → [성적처리] → [최소성취수준보장지도(추가학습)이수관리]로 가요. 위쪽 &lt;조회&gt;는 누르지 않고, 바로 &lt;과목별출결현황&gt;을 눌러요.<button type="button" class="shot" data-src="files/att1.jpg" aria-label="1단계 화면 크게 보기"><img src="files/att1.jpg" alt="최소성취수준보장지도(추가학습)이수관리 화면에서 과목별출결현황 단추 위치" loading="lazy"></button></li>
@@ -227,8 +233,9 @@ body>footer,footer{padding-bottom:84px}
    <li id="ac3"><b>충족 여부 확인</b> — '현재 수업시수 기준 충족 여부'가 '충족'이 아닌 학생(예: -7)은 예방지도 출석부에 명단을 추가하고 지도해요.<button type="button" class="shot" data-src="files/att3.jpg" aria-label="3단계 화면 크게 보기"><img src="files/att3.jpg" alt="현재 수업시수 기준 충족 여부 칸에 -7이 표시된 학생" loading="lazy"></button></li>
   </ol>
   <p class="note">이 화면은 '교시별 출결마감' 자료 기준이라, 학생 반의 일출결 마감 상황에 따라 실제와 다르게 보일 수 있어요. 그림을 누르면 크게 볼 수 있어요.</p>
+  </details>
 
-  <h3 id="nice-steps">1/11(월) 나이스 이수처리 순서</h3>
+  <details class="sub" id="nice-box"><summary><h3 id="nice-steps">1/11(월) 나이스 이수처리 순서</h3><span class="stog" aria-hidden="true"></span></summary>
   <p>메뉴: [성적-성적처리-최소성취수준보장지도(추가학습)이수관리] 안의 탭 4개를 왼쪽부터 차례로 처리해요.</p>
   <ol>
    <li id="s1"><b>[대상자] 탭</b> — &lt;대상자가져오기&gt;를 한 번 눌러요.</li>
@@ -237,6 +244,7 @@ body>footer,footer{padding-bottom:84px}
    <li id="s4"><b>[마감] 탭</b> — &lt;학점반영&gt;을 누른 뒤 &lt;마감&gt;을 눌러요.</li>
   </ol>
   <p class="note">운영은 학점 × 3시수, 이수는 그중 2/3 이상 참여(= 학점 × 2시수)예요. 4학점 과목은 12시수를 운영하고, 8시수 이상 참여하면 이수예요.</p>
+  </details>
   <h3>자주 하는 실수</h3>
   <ul>
    <li>대상자가 없는 강의실도 &lt;학점반영&gt; → &lt;마감&gt;을 꼭 해요. 안 하면 그 과목이 학생부에 나오지 않아요.</li>
@@ -373,7 +381,8 @@ document.addEventListener('click',e=>{
  for(const r of document.querySelectorAll('.here'))r.classList.remove('here');
  const marks=j.dataset.mark.split(',').map(i=>document.getElementById(i)).filter(Boolean);
  for(const m of marks)m.classList.add('here');
- const t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:['nice-steps','attend-check'].includes(j.dataset.jump)?'start':'center'});
+ const t=document.getElementById(j.dataset.jump);
+ if(t){const sub=t.closest('details.sub');if(sub)sub.open=true}if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:['nice-steps','attend-check'].includes(j.dataset.jump)?'start':'center'});
  clearTimeout(hereT);hereT=setTimeout(()=>{for(const m of marks)m.classList.remove('here')},6000);
 });
 document.getElementById('cal').addEventListener('click',e=>{
@@ -387,7 +396,7 @@ document.getElementById('cal').addEventListener('click',e=>{
 
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const boxes=[...document.querySelectorAll('label.task input')];
-const count=()=>{for(const d of document.querySelectorAll('details')){const b=d.querySelectorAll('label.task input'),c=[...b].filter(i=>i.checked).length;d.querySelector('.done').textContent=`${c}/${b.length} 완료`}};
+const count=()=>{for(const d of document.querySelectorAll('details:not(.sub)')){const b=d.querySelectorAll('label.task input'),c=[...b].filter(i=>i.checked).length;d.querySelector('.done').textContent=`${c}/${b.length} 완료`}};
 for(const b of boxes){b.checked=store.get('msb-'+b.id)==='1';b.addEventListener('change',()=>{store.set('msb-'+b.id,b.checked?'1':null);count()})}
 count();
 document.getElementById('reset').addEventListener('click',()=>{for(const b of boxes){b.checked=false;store.set('msb-'+b.id,null)}count()});
@@ -398,7 +407,7 @@ const syncLg=()=>{const r=document.body.dataset.role||'',sb=document.body.datase
 const setRole=(r,open)=>{
  delete document.body.dataset.sub;document.body.dataset.role=r;setTimeout(syncLg);
  for(const b of btns)b.setAttribute('aria-pressed',String(b.dataset.r===r));
- if(open)for(const d of document.querySelectorAll('details'))d.open=d.dataset.r===r;
+ if(open)for(const d of document.querySelectorAll('details:not(.sub)'))d.open=d.dataset.r===r;
 };
 for(const b of lgBtns)b.addEventListener('click',()=>{const f=b.dataset.f;
  if(f.startsWith('sub:')){const v=f.slice(4);if(document.body.dataset.sub===v){delete document.body.dataset.sub;setRole('',false)}else{setRole('',false);document.body.dataset.sub=v;for(const x of btns)x.setAttribute('aria-pressed',String(x.dataset.r===''&&false))}}
