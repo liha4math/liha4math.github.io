@@ -211,14 +211,15 @@ body>footer,footer{padding-bottom:84px}
  <p class="check-note"><b>☑ 체크하며 진행해 주세요.</b> 할 일 표의 체크 칸은 선생님 혼자 보는 확인용이에요. 한 가지를 마칠 때마다 체크하면서 순서대로 진행해 주세요. 체크는 이 기기에만 저장되고 담당자에게 전달되지 않아요.</p>
 
  <details id="teacher" class="t" data-r="t">
-  <summary><h2><em>교과교사용</em> — 하실 일 6가지, 마지막은 1/11(월) 학점반영·마감까지</h2>
+  <summary><h2><em>교과교사용</em> — 하실 일 7가지, 마지막은 1/11(월) 학점반영·마감까지</h2>
    <span class="lead">종업식 전 3가지, 종업식 후 3가지 · <span class="done" data-count="teacher"></span></span><span class="tog"></span></summary>
   <p>종업식 전에 3가지, 종업식 후에 3가지예요. 나이스에서 누르는 일은 1/5(화) 학기별 과목출결마감과 1/11 이수 처리뿐이에요.</p>
   <table class="stack">
    <thead><tr><th>날짜</th><th>할 일</th><th>어디서 · 어떻게</th></tr></thead>
    <tbody>
     <tr><td>12/16(수)</td><td><label class="task"><input type="checkbox" id="t1"><span>예방지도 출석부 제출</span></label></td><td><b>제출 전에 예방지도 대상 학생이 모두 들어갔는지 한 번 더 확인해요.</b> 교사별 파일을 메신저로 교수연구부 이하연에게<br><button type="button" class="jump" data-jump="attend-check" data-mark="ac1,ac2,ac3">↓ 과목별 출결현황 확인 방법 (명단 작성)</button><div class="formbox"><button type="button" class="formbtn" data-url="files/prevention-attendance-form.zip" data-name="2학기 예방지도 출석부(과목명_이름).zip">⬇ 예방지도 출석부 양식 받기 (압축 파일)</button><small>압축(zip)을 풀면 입력 보호 매크로가 든 엑셀 양식(xlsm)이 나와요. 파일 이름의 (과목명_이름)을 바꿔서 제출해요. 엑셀에서 열 때 위쪽 노란 줄의 [콘텐츠 사용]을 눌러 주세요.</small><span class="formmsg" role="status"></span></div></td></tr>
-    <tr><td>12/24(목)</td><td><label class="task"><input type="checkbox" id="t2"><span>대상자 확인 → 교과별 협의록 제출 (12/24 오전까지)</span></label></td><td>나이스 [최소성취수준보장지도(추가학습)대상자] 탭에서 {지필/수행 학업 성취율 현황}·{과목별출결현황} 버튼으로 대상자를 확인만 해요. {대상자가져오기}는 1/11에 눌러요.<br><small class="hint"><b>대상자 확인(학업성취율)은 12/23 성적 담당의 &lt;성적산출 전체마감&gt;(달력 4번)이 끝난 뒤에 확인해요.</b> 출결현황이 조회되지 않으면 수업한 날의 교시·일·월 출결마감이 됐는지 확인해요.</small><br><button type="button" class="jump" data-jump="attend-check" data-mark="ac1,ac2,ac3">↓ 과목별 출결현황 확인 방법</button></td></tr>
+    <tr><td>12/24(목)</td><td><label class="task"><input type="checkbox" id="t2"><span>대상자 확인</span></label></td><td>나이스 [최소성취수준보장지도(추가학습)대상자] 탭에서 {지필/수행 학업 성취율 현황}·{과목별출결현황} 버튼으로 대상자를 확인만 해요. {대상자가져오기}는 1/11에 눌러요.<br><small class="hint"><b>대상자 확인(학업성취율)은 12/23 성적 담당의 &lt;성적산출 전체마감&gt;(달력 4번)이 끝난 뒤에 확인해요.</b> 출결현황이 조회되지 않으면 수업한 날의 교시·일·월 출결마감이 됐는지 확인해요.</small><br><button type="button" class="jump" data-jump="attend-check" data-mark="ac1,ac2,ac3">↓ 과목별 출결현황 확인 방법</button></td></tr>
+    <tr><td>12/24(목) 오전까지</td><td><label class="task"><input type="checkbox" id="t8"><span>교과별 협의록 제출</span></label></td><td>대상자 명단과 지도 방법을 담은 교과별 협의록을 12/24(목) 오전까지 제출해요.</td></tr>
     <tr><td>12/28(월)~1/5(화)</td><td><label class="task"><input type="checkbox" id="t3"><span>보충지도·추가학습 실시</span></label></td><td>보충지도는 대면 1회 이상, 추가학습은 온라인 과제도 가능</td></tr>
     <tr><td>1/5(화) 13:10~14:00</td><td><label class="task"><input type="checkbox" id="t4"><span>학기별 과목출결마감</span></label></td><td>[교과담임-학적-출결관리-과목별출결관리-학기별과목출결마감(창체제외)]에서 강의실별 &lt;학기별과목마감&gt;</td></tr>
     <tr><td>1/11(월)</td><td><label class="task"><input type="checkbox" id="t5"><span>나이스 이수 처리 → 학점반영·마감</span></label></td><td><button type="button" class="jump" data-jump="nice-steps" data-mark="s1,s2,s3,s4">↓ 1/11(월) 나이스 이수처리 순서 1.~4.번</button></td></tr>
@@ -354,7 +355,7 @@ const EV={
 const HOL={'2026-12-25':'성탄절','2027-01-01':'신정'};
 const SP={s:'2026-12-28',e:'2027-01-05',r:'t',n:11,lab:'보충지도·추가학습 (12/28~1/5)',end:'보충·추가학습 끝'};
 const WD=['월','화','수','목','금'],T0=Date.UTC(2026,11,14),iso=x=>new Date(x).toISOString().slice(0,10);
-const GO={1:'t1',5:'t2',6:'t2',11:'t3',13:'t4',15:'t5',16:'t5',17:'t7',19:'t5',2:'h1',10:'h2',12:'h3',3:'a0',4:'a1',7:'a1b',8:'a2',9:'a3',14:'a4',18:'a5',20:'a7',21:'a6',22:'a8'};
+const GO={1:'t1',5:'t2',6:'t8',11:'t3',13:'t4',15:'t5',16:'t5',17:'t7',19:'t5',2:'h1',10:'h2',12:'h3',3:'a0',4:'a1',7:'a1b',8:'a2',9:'a3',14:'a4',18:'a5',20:'a7',21:'a6',22:'a8'};
 const chip=(n,r,l,sub='',cls='',go=GO[n])=>go?`<button type="button" class="chip ${r} ${cls}" data-go="${go}"${n?` data-n="${n}"`:''} aria-label="${l} — 할 일 표로 이동">${n?`<b class="${sub}">${n}</b>`:''}<span>${l}</span></button>`:`<div class="chip ${r} ${cls}">${n?`<b class="${sub}">${n}</b>`:''}<span>${l}</span></div>`;
 let out='';
 for(let w=0;w<5;w++){
