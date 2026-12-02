@@ -39,6 +39,7 @@ body[data-sub] .chip{opacity:.2}body[data-sub=c] .chip:has(b.c,b.cs),body[data-s
 .cal{border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
 .day{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 8px 10px;min-height:104px}
 .day.hol{background:var(--soft)}
+.holimg{display:block;width:64px;height:64px;margin:14px auto 0}
 .dt{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
 .dt .num{font-size:15px}.hol .dt{color:var(--red)}
 .dt small{display:none;color:var(--quiet);font-weight:400}
@@ -352,6 +353,8 @@ const EV={
  '2027-01-12':[[20,'a','학점반영 여부 확인','c'],[21,'a','통지서·승인요청','c'],[22,'a','학생부 반영(이후)','b']]
 };
 const HOL={'2026-12-25':'성탄절','2027-01-01':'신정'};
+// 공휴일 칸의 작은 그림 (성탄절: 트리, 신정: 해돋이)
+const HOLIMG={'2026-12-25':'<svg class="holimg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 l2.2 4.5 4.9.7-3.5 3.4.8 4.9L24 16.2l-4.4 2.3.8-4.9-3.5-3.4 4.9-.7Z" fill="#ffc83d" stroke="#d99a00" stroke-width="1" stroke-linejoin="round"/><path d="M24 15 L34 27 H29 L37 37 H11 L19 27 H14 Z" fill="#3f9b5a" stroke="#2a7342" stroke-width="1.5" stroke-linejoin="round"/><rect x="21" y="37" width="6" height="6" rx="1" fill="#9a6a3a"/><circle cx="21" cy="25" r="1.8" fill="#e5484d"/><circle cx="28" cy="31" r="1.8" fill="#4f7be8"/><circle cx="18" cy="34" r="1.8" fill="#ffc83d"/><circle cx="31" cy="35" r="1.8" fill="#e5484d"/></svg>','2027-01-01':'<svg class="holimg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9v5M12 14l3.5 3.5M36 14l-3.5 3.5M6 26h5M37 26h5" stroke="#f08c2b" stroke-width="2.5" stroke-linecap="round"/><path d="M13 32 a11 11 0 0 1 22 0Z" fill="#ff8a3d" stroke="#e0662a" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 32 H44" stroke="#4a6fa5" stroke-width="2.5" stroke-linecap="round"/><path d="M10 37 H20 M26 37 H38 M15 42 H33" stroke="#7fa3d6" stroke-width="2" stroke-linecap="round"/></svg>'};
 const SP={s:'2026-12-28',e:'2027-01-05',r:'t',n:11,lab:'보충지도·추가학습 (12/28~1/5)',end:'보충·추가학습 끝'};
 const WD=['월','화','수','목','금'],T0=Date.UTC(2026,11,14),iso=x=>new Date(x).toISOString().slice(0,10);
 const GO={1:'t1',5:'t2',6:'t2',11:'t3',13:'t4',15:'t5',16:'t5',17:'t7',19:'t5',2:'h1',10:'h2',12:'h3',3:'a0',4:'a1',7:'a1b',8:'a2',9:'a3',14:'a4',18:'a5',20:'a7',21:'a6',22:'a8'};
@@ -369,7 +372,7 @@ for(let w=0;w<5;w++){
    seg=first?chip(SP.n,SP.r,SP.lab,'',cls):last?chip(0,SP.r,SP.end,'',cls,'t3'):chip(0,SP.r,'','',cls,'t3');
   }
   const blank=!evs.length&&!(seg&&!seg.includes(' mid'));
-  out+=`<div class="day${hol?' hol':''}${blank?' blank':''}"><div class="dt"><span class="num">${dt.getUTCMonth()+1}/${dt.getUTCDate()}</span><small>${WD[i]}요일</small>${hol?`<span>${hol}</span>`:''}</div>${seg}${evs.map(e=>chip(...e)).join('')}</div>`;
+  out+=`<div class="day${hol?' hol':''}${blank?' blank':''}"><div class="dt"><span class="num">${dt.getUTCMonth()+1}/${dt.getUTCDate()}</span><small>${WD[i]}요일</small>${hol?`<span>${hol}</span>`:''}</div>${HOLIMG[k]||''}${seg}${evs.map(e=>chip(...e)).join('')}</div>`;
  }
  out+='</div>';
 }
