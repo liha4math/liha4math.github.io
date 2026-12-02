@@ -265,7 +265,7 @@ body>footer,footer{padding-bottom:84px}
   <table class="stack">
    <thead><tr><th>날짜</th><th>할 일</th><th>어디서 · 어떻게</th></tr></thead>
    <tbody>
-    <tr><td>12/22(화)까지</td><td><label class="task"><input type="checkbox" id="h1"><span>교시·일·월 출결 임시 마감 (기한엄수)</span></label></td><td>12/23(수)~24(목)에는 마감 상태를 유지해요. 교과 선생님이 12/24에 대상자를 확인해요.</td></tr>
+    <tr><td>12/22(화) 14:00까지</td><td><label class="task"><input type="checkbox" id="h1"><span>교시·일·월 출결 임시 마감 (기한엄수)</span></label></td><td>12/23(수)~24(목)에는 마감 상태를 유지해요. 교과 선생님이 12/24에 대상자를 확인해요.</td></tr>
     <tr><td>12/24(목)</td><td><label class="task"><input type="checkbox" id="h2"><span>대상 학생 가정 통신문 배부 협조</span></label></td><td>리로에 서명을 받고, 전화·구두로 한 번 더 확인해요. (담당자의 요청이 있는 경우)</td></tr>
     <tr><td>1/5(화) 13시까지</td><td><label class="task"><input type="checkbox" id="h3"><span>교시·일·월 출결 마감 (기한 엄수)</span></label></td><td>교과 선생님이 13:10부터 과목 마감을 해요. 늦으면 과목 마감이 막혀요.</td></tr>
    </tbody>
@@ -284,7 +284,7 @@ body>footer,footer{padding-bottom:84px}
   <table class="stack">
    <thead><tr><th>날짜</th><th>할 일</th><th>어디서 · 어떻게</th></tr></thead>
    <tbody>
-    <tr><td>12/22(화)</td><td><label class="task"><input type="checkbox" id="a0"><span><i class="tag b">학생부</i>출결 마감 확인</span></label></td><td>모든 반의 교시·일·월 출결이 12/22까지 제대로 마감됐는지 확인해요. 빠진 반은 담임 선생님께 알려요.</td></tr>
+    <tr><td>12/22(화) 14:00 이후</td><td><label class="task"><input type="checkbox" id="a0"><span><i class="tag b">학생부</i>출결 마감 확인</span></label></td><td>모든 반의 교시·일·월 출결이 12/22 14:00까지 제대로 마감됐는지 확인해요. 빠진 반은 담임 선생님께 알려요.</td></tr>
     <tr><td>12/23(수)</td><td><label class="task"><input type="checkbox" id="a1"><span><i class="tag s">성적</i>성적산출 전체마감</span></label></td><td>[성적-성적처리-성적산출마감관리]에서 &lt;성적산출 전체마감&gt; 후 승인요청. 이게 끝나야 1/11에 교과 선생님이 &lt;대상자가져오기&gt;를 할 수 있어요.</td></tr>
     <tr><td>12/24(목)</td><td><label class="task"><input type="checkbox" id="a1b"><span><i class="tag c">최성보</i>협의록 취합·결재</span></label></td><td>오전까지 제출된 교과별 협의록을 모아 결재를 올려요.</td></tr>
     <tr><td>12/24(목)</td><td><label class="task"><input type="checkbox" id="a2"><span><i class="tag s">성적</i>학관위 심의</span></label></td><td>최성보 대상자와 교과별 보충지도·추가학습 방법 협의록을 심의해요.<br><b>방학 중(1/11~12) 업무를 할 수 없는 선생님을 미리 파악해서, 그 과목의 최성보 처리 권한(대신 처리할 사람)도 함께 심의받아요.</b></td></tr>
@@ -347,7 +347,7 @@ body>footer,footer{padding-bottom:84px}
 {
 const EV={
  '2026-12-16':[[1,'t','예방 출석부 제출']],
- '2026-12-22':[[2,'h','교시·일·월 출결 마감'],[3,'a','출결 마감 확인','b']],
+ '2026-12-22':[[2,'h','~14시 교시·일·월 출결 마감'],[3,'a','14시~ 출결 마감 확인','b']],
  '2026-12-23':[[4,'a','성적산출 전체마감','s']],
  '2026-12-24':[[5,'t','대상자 확인'],[6,'t','협의록 제출(오전)'],[7,'a','협의록 취합·결재','c'],[8,'a','학관위 심의','s'],[9,'a','가정통신문 발송','c'],[10,'h','가정통신문 협조']],
  '2027-01-05':[[12,'h','~13시 교시·일·월 마감'],[13,'t','학기별 과목출결마감 13:10~14:00'],[14,'a','14시~ 출석 결재','b']],
@@ -501,8 +501,8 @@ document.getElementById('botForm').addEventListener('submit',e=>{e.preventDefaul
 const RN={t:'교과교사',h:'학급담임',a:'담당자'},SEC={t:'#teacher',h:'#homeroom',a:'#staff'};
 const TXT={
  1:'제출 전에 예방지도 대상 학생이 모두 들어갔는지 한 번 더 확인하고, 교사별 파일을 메신저로 이하연 선생님께 보내요.',
- 2:'12/22까지 교시·일·월 출결을 임시 마감해요. 12/23~24에는 마감 상태를 그대로 유지해요.',
- 3:'모든 반의 교시·일·월 출결이 12/22까지 제대로 마감됐는지 확인해요. 빠진 반은 담임 선생님께 알려요.',
+ 2:'12/22 14:00까지 교시·일·월 출결을 임시 마감해요. 12/23~24에는 마감 상태를 그대로 유지해요.',
+ 3:'모든 반의 교시·일·월 출결이 12/22 14:00까지 제대로 마감됐는지 확인해요. 빠진 반은 담임 선생님께 알려요.',
  4:'[성적산출마감관리]에서 <성적산출 전체마감> 후 승인요청해요.',
  5:'나이스 [최소성취수준보장지도(추가학습)대상자] 탭에서 <지필/수행 학업 성취율 현황>·<과목별출결현황> 버튼으로 대상자를 확인만 해요. 대상자 확인(학업성취율)은 12/23 성적 담당의 <성적산출 전체마감>(4번)이 끝난 뒤에 확인해요. <대상자가져오기>는 아직 누르지 않아요.',
  6:'대상자 명단과 지도 방법을 담은 교과별 협의록을 12/24 오전까지 제출해요. 1/11에 나이스 처리를 할 수 없으면 12/24 전에 성적 담당에게 알려요.',
