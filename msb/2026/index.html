@@ -577,7 +577,8 @@ const spoken=t=>SAYFIX.reduce((x,[a,b])=>x.split(a).join(b),t)
 const say=i=>{if(!SS||!voiceOn)return;hush();const tok=++sayTok;const st=TOUR[i];
  const parts=spoken(`${st.head}. ${st.t}`).split(/(?<=[.!?])\s+/).filter(x=>x.trim());
  const next=k=>{if(tok!==sayTok||k>=parts.length)return;const u=new SpeechSynthesisUtterance(parts[k]);u.lang='ko-KR';if(KO)u.voice=KO;
-  const natural=KO&&/natural|neural|online/i.test(KO.name);u.rate=natural?1:0.95;u.pitch=natural?1:1.05;
+  const natural=KO&&/natural|neural|online/i.test(KO.name);u.rate=natural?1:0.95;u.pitch=natural?1.1:1.15; // 목소리 높이: 조금 더 어린 느낌(선생님 요청)
+ 
   u.onend=()=>setTimeout(()=>next(k+1),120);u.onerror=()=>{};try{SS.speak(u)}catch(e){}};
  setTimeout(()=>next(0),60)};
 if(!SS)vBtn.hidden=true;else setV(voiceOn);
