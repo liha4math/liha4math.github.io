@@ -90,6 +90,13 @@ summary .tog{grid-row:1/span 2;grid-column:2;font-size:14px;font-weight:600;bord
 summary .tog::after{content:" 펼치기"}details[open] summary .tog::after{content:" 접기"}
 details.sub{border:1.5px solid color-mix(in srgb,var(--t) 35%,var(--rule));border-radius:10px;margin:22px 0 0;padding:0 14px;background:color-mix(in srgb,var(--t) 10%,var(--bg))} /* 접는 칸 바탕색 */
 .howto{display:block;width:100%;max-width:900px;margin:10px 0 4px;border-radius:10px;border:1px solid var(--rule);background:#e9ecf2}
+.clickshow{max-width:900px;margin:10px 0 4px;outline:none}.clickshow .howto{margin:0;cursor:pointer}
+.clickshow:focus-visible{outline:3px solid var(--t);outline-offset:3px;border-radius:10px}
+.cs-bar{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cs-bar button{font:700 14px var(--ff);min-height:40px;padding:0 16px;border-radius:20px;border:2px solid var(--t);background:var(--bg);color:var(--ink);cursor:pointer}
+.cs-bar .cs-next{background:var(--t);color:#fff}.cs-bar button:disabled{opacity:.4;cursor:default}.cs-bar .cs-full{margin-left:auto;border-color:var(--rule)}
+.cs-n{min-width:56px;text-align:center;font-weight:700;color:var(--quiet)}
+.clickshow:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#111;padding:12px;max-width:none}.clickshow:fullscreen .howto{max-height:calc(100vh - 80px);object-fit:contain;border:0}.clickshow:fullscreen .cs-bar{justify-content:center}.clickshow:fullscreen .cs-bar button{background:#222;color:#fff}.clickshow:fullscreen .cs-next{background:var(--t)}
 details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
 details.sub>summary h3{margin:0}
 .vbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:12px;background:#e53935;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap}
@@ -244,23 +251,25 @@ body>footer,footer{padding-bottom:84px}
   </table>
   <details class="sub" id="attend-box"><summary><h3 id="attend-check">과목별 출결현황 확인 방법 (예방지도 명단 작성) <span class="vbadge" aria-label="동영상 있음">▶ 동영상</span></h3><span class="stog" aria-hidden="true"></span></summary>
   <p>예방지도 명단을 만들 때와 12/24 대상자를 확인할 때 이 화면을 봐요.</p>
-  <video class="howto" controls playsinline muted preload="metadata" poster="files/attend-check-poster.jpg" aria-label="과목별 출결현황 확인 방법 안내 영상 (1번부터 9번까지 순서대로)">
-   <source src="files/attend-check.mp4" type="video/mp4">
-  </video>
+  <div class="clickshow" tabindex="0" data-stops="[0.6, 5.0, 9.3, 13.6, 17.9, 21.8, 26.1, 29.3, 33.3, 37.6, 40.8, 44.8, 48.7, 52.7]" aria-label="과목별 출결현황 확인 방법 단계별 안내 — 화면이나 [다음]을 누르면 한 단계씩 넘어가요">
+   <video class="howto" playsinline muted preload="auto" poster="files/attend-check-poster.jpg"><source src="files/attend-check.mp4" type="video/mp4"></video>
+   <div class="cs-bar"><button type="button" class="cs-prev">◀ 이전</button><span class="cs-n" aria-live="polite"></span><button type="button" class="cs-next">다음 ▶</button><button type="button" class="cs-full">⛶ 크게 보기</button></div>
+  </div>
   <ol class="steps">
    <li id="ac1"><b>메뉴 열기</b> — ① [교과담임] → ② [성적처리] → ③ [최소성취수준보장지도(추가학습)이수관리]를 눌러요.</li>
    <li id="ac2"><b>대상자 탭에서 과목별출결현황 열기</b> — ④ [최소성취수준보장지도(추가학습)대상자] 탭에서 ⑤ 위쪽 &lt;조회&gt;는 누르지 않고, 바로 &lt;과목별출결현황&gt;을 눌러요.</li>
    <li id="ac3"><b>과목 고르고 조회</b> — ⑥ 과목별출결현황 창에서 [과목]을 고르고 ⑦ 창 안의 &lt;조회&gt;를 눌러요.</li>
    <li id="ac4"><b>충족 여부 확인</b> — ⑧ '현재 수업시수 기준 충족 여부' 칸에서 ⑨ '충족'이 아닌 학생(예: -7)은 예방지도 출석부에 명단을 추가하고 지도해요.</li>
   </ol>
-  <p class="note">이 화면은 '교시별 출결마감' 자료 기준이라, 학생 반의 일출결 마감 상황에 따라 실제와 다르게 보일 수 있어요. 영상은 ▶를 눌러 보고, 오른쪽 아래 단추로 전체 화면으로 크게 볼 수 있어요.</p>
+  <p class="note">이 화면은 '교시별 출결마감' 자료 기준이라, 학생 반의 일출결 마감 상황에 따라 실제와 다르게 보일 수 있어요. 안내 화면은 PPT처럼 화면이나 [다음 ▶]을 누를 때마다 한 단계씩 넘어가요.</p>
   </details>
 
   <details class="sub" id="nice-box"><summary><h3 id="nice-steps">1/11(월) 나이스 이수처리 순서 <span class="vbadge" aria-label="동영상 있음">▶ 동영상</span></h3><span class="stog" aria-hidden="true"></span></summary>
   <p>메뉴: [성적-성적처리-최소성취수준보장지도(추가학습)이수관리] 안의 탭 4개를 왼쪽부터 차례로 처리해요.</p>
-  <video class="howto" controls playsinline muted preload="metadata" poster="files/nice-steps-poster.jpg" aria-label="1/11 나이스 이수처리 순서 안내 영상 (대상자 → 예외처리 → 이수관리 → 마감)">
-   <source src="files/nice-steps.mp4" type="video/mp4">
-  </video>
+  <div class="clickshow" tabindex="0" data-stops="[0.6, 5.1, 8.9, 13.1, 17.733, 22.367, 27.8, 32.033, 36.233, 40.433, 45.067, 49.7, 53.5, 58.133, 62.367, 66.567, 71.2, 75.833, 80.467, 84.0]" aria-label="1/11 나이스 이수처리 순서 단계별 안내 — 화면이나 [다음]을 누르면 한 단계씩 넘어가요">
+   <video class="howto" playsinline muted preload="auto" poster="files/nice-steps-poster.jpg"><source src="files/nice-steps.mp4" type="video/mp4"></video>
+   <div class="cs-bar"><button type="button" class="cs-prev">◀ 이전</button><span class="cs-n" aria-live="polite"></span><button type="button" class="cs-next">다음 ▶</button><button type="button" class="cs-full">⛶ 크게 보기</button></div>
+  </div>
   <p class="note">영상 화면은 연수용 가상 나이스(★율천고 이재영 선생님 제작★)로 만들었어요. 학생은 모두 가상 자료이고, 실제 나이스와 모양이 조금 다를 수 있어요.</p>
   <ol>
    <li id="s1"><b>[최소성취수준보장지도(추가학습)대상자] 탭</b> — &lt;대상자가져오기&gt;를 한 번 눌러요.</li>
@@ -412,9 +421,25 @@ const nbDom=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
   while((m=re.exec(t))){if(m.index>last)f.appendChild(document.createTextNode(t.slice(last,m.index)));const sp=document.createElement('span');sp.className='nb';sp.textContent=m[0];f.appendChild(sp);last=m.index+m[0].length}
   if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));tn.replaceWith(f)}};
 nbDom(document.body);
-// 영상이 든 칸을 펼치면 영상을 처음부터 바로 재생하고, 접으면 멈춘다 (움직임 줄이기 설정이면 자동 재생하지 않음)
-for(const box of document.querySelectorAll('details.sub')){const v=box.querySelector('video.howto');if(!v)continue;
- box.addEventListener('toggle',()=>{try{if(box.open){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}}else v.pause()}catch(e){}})}
+// 클릭해서 넘기는 단계별 안내(PPT 애니메이션처럼): 누를 때마다 다음 멈춤 지점까지만 영상이 움직이고 멈춘다
+for(const cs of document.querySelectorAll('.clickshow')){
+ const v=cs.querySelector('video'),stops=JSON.parse(cs.dataset.stops),last=stops.length-1;
+ const nEl=cs.querySelector('.cs-n'),prevB=cs.querySelector('.cs-prev'),nextB=cs.querySelector('.cs-next'),fullB=cs.querySelector('.cs-full');
+ const lessMove=matchMedia('(prefers-reduced-motion: reduce)').matches;let k=0,raf=0,playing=false;
+ const ui=()=>{nEl.textContent=`${k+1} / ${stops.length}`;prevB.disabled=k===0||playing;nextB.textContent=k===last?'처음부터 ↺':'다음 ▶'};
+ const stop=()=>{cancelAnimationFrame(raf);playing=false;try{v.pause()}catch(e){}};
+ const show=i=>{stop();k=i;try{v.currentTime=stops[k]}catch(e){}ui()};
+ const next=()=>{if(playing)return;if(k===last){show(0);return}
+  const target=stops[k+1];if(lessMove){show(k+1);return}
+  playing=true;ui();const p=v.play();if(p)p.catch(()=>show(k+1));
+  const tick=()=>{if(v.currentTime>=target-0.04||v.ended){stop();k++;try{v.currentTime=target}catch(e){}ui();return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+ const prev=()=>{if(k>0)show(k-1)};
+ v.addEventListener('loadedmetadata',()=>show(k),{once:true});if(v.readyState>=1)show(0);
+ v.addEventListener('click',next);nextB.addEventListener('click',next);prevB.addEventListener('click',prev);
+ cs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
+ if(cs.requestFullscreen){fullB.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():cs.requestFullscreen().catch(()=>{})})}else fullB.hidden=true;
+ const box=cs.closest('details');if(box)box.addEventListener('toggle',()=>{if(box.open)show(0);else stop()});
+ ui()}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let hereT;
 document.addEventListener('click',e=>{
