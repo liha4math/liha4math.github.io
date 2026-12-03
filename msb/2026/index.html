@@ -257,6 +257,10 @@ body>footer,footer{padding-bottom:84px}
 
   <details class="sub" id="nice-box"><summary><h3 id="nice-steps">1/11(월) 나이스 이수처리 순서</h3><span class="stog" aria-hidden="true"></span></summary>
   <p>메뉴: [성적-성적처리-최소성취수준보장지도(추가학습)이수관리] 안의 탭 4개를 왼쪽부터 차례로 처리해요.</p>
+  <video class="howto" controls playsinline preload="metadata" poster="files/nice-steps-poster.jpg" aria-label="1/11 나이스 이수처리 순서 안내 영상 (대상자 → 예외처리 → 이수관리 → 마감)">
+   <source src="files/nice-steps.mp4" type="video/mp4">
+  </video>
+  <p class="note">영상 화면은 연수용 가상 나이스(★율천고 이재영 선생님 제작★)로 만들었어요. 학생은 모두 가상 자료이고, 실제 나이스와 모양이 조금 다를 수 있어요.</p>
   <ol>
    <li id="s1"><b>[최소성취수준보장지도(추가학습)대상자] 탭</b> — &lt;대상자가져오기&gt;를 한 번 눌러요.</li>
    <li id="s2"><b>[예외처리] 탭</b> — 특수교육대상자·학교외 장소 수강 등 예외 학생만 사유를 고르고 &lt;저장&gt;해요. 해당 학생이 없으면 넘어가요.</li>
@@ -396,7 +400,7 @@ for(let w=0;w<5;w++){
 document.getElementById('cal').innerHTML=out;
 const nbEsc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // 줄바꿈 묶음: 날짜·시각(+요일 괄호, 예: 12/24(목), 13:10~14:00)과 '여는 괄호+뒤 두 글자'는 한 줄에서 갈라지지 않게
-const NBRE=()=>/[(\[<{](?:\d+(?:[\/:~]\d+)+(?:\([^)\s]{1,2}\))?|[^\s)\]>}]{0,2})|\d+(?:[\/:~]\d+)+(?:\([^)\s]{1,2}\))?/g;
+const NBRE=()=>/[(\[<{](?:\d+(?:[\/:~]\d+)+(?:\([^)\s]{1,2}\))?|[^\s)\]>}(\[<{]{1,6}[)\]>}]|[^\s)\]>}]{0,2})|[^\s(\[<{)\]>}]{2}[)\]>}]|\d+(?:[\/:~]\d+)+(?:\([^)\s]{1,2}\))?/g; // 짧은 괄호 묶음은 통째로, 긴 것은 여는·닫는 괄호를 앞뒤 두 글자와 묶는다
 const nbWrap=t=>{let h='',last=0,m;const re=NBRE();
  while((m=re.exec(t))){h+=nbEsc(t.slice(last,m.index))+'<span class="nb">'+nbEsc(m[0])+'</span>';last=m.index+m[0].length}
  return h+nbEsc(t.slice(last))};
