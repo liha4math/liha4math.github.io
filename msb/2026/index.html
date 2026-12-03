@@ -428,18 +428,19 @@ for(const cs of document.querySelectorAll('.clickshow')){
  const v=cs.querySelector('video'),stops=JSON.parse(cs.dataset.stops),starts=JSON.parse(cs.dataset.starts||'[]'),last=stops.length-1;
  const nEl=cs.querySelector('.cs-n'),prevB=cs.querySelector('.cs-prev'),nextB=cs.querySelector('.cs-next'),fullB=cs.querySelector('.cs-full');
  const lessMove=matchMedia('(prefers-reduced-motion: reduce)').matches;let k=0,raf=0,playing=false,guard=0;
+ const RATE=1.6;   // 한 단계 움직임을 1.6배 빠르게(빨리 눌러도 따라오게)
  const ui=()=>{nEl.textContent=`${k+1} / ${stops.length}`;prevB.disabled=k===0&&!playing;nextB.textContent=k===last?'처음부터 ↺':'다음 ▶'};
  const seek=t=>{try{v.currentTime=t}catch(e){}};
  const halt=()=>{cancelAnimationFrame(raf);clearTimeout(guard);playing=false;try{v.pause()}catch(e){}};
  const show=i=>{halt();k=i;seek(stops[k]);ui()};
  const next=()=>{
-  if(playing){show(k);return}            // 움직이는 중에 또 누르면 그 단계를 바로 끝까지 보여 준다
+  if(playing)show(k);   // 움직이는 중에 또 누르면 그 단계는 바로 끝내고 곧장 다음 단계를 시작(누른 횟수만큼 넘어감)
   if(k===last){show(0);return}
   const from=starts[k+1]??stops[k],to=stops[k+1];k++;
   if(lessMove){show(k);return}
-  playing=true;ui();seek(Math.max(from,0));
+  playing=true;ui();seek(Math.max(from,0));v.playbackRate=RATE;
   const p=v.play();if(p)p.catch(()=>show(k));
-  guard=setTimeout(()=>{if(playing)show(k)},(to-from)*1000+2500);   // 영상이 멈춰 버려도 다음 단계는 보이게
+  guard=setTimeout(()=>{if(playing)show(k)},(to-from)/RATE*1000+2000);   // 영상이 멈춰 버려도 다음 단계는 보이게
   const tick=()=>{if(v.currentTime>=to-0.04||v.ended){show(k);return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
  const prev=()=>{if(playing){show(Math.max(k-1,0));return}if(k>0)show(k-1)};
  v.addEventListener('loadedmetadata',()=>show(k),{once:true});if(v.readyState>=1)show(0);
