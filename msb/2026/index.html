@@ -635,10 +635,11 @@ const vBtn=document.getElementById('gVoice');
 const setV=o=>{voiceOn=o;vBtn.setAttribute('aria-pressed',String(o));vBtn.textContent=o?'소리 켜짐':'소리 꺼짐';try{localStorage.setItem('msb-voice',o?'1':'0')}catch(e){}if(!o)hush();else if(si>=0)say(si)};
 // 음성: 브라우저에 깔린 한국어 목소리 중 가장 자연스러운 것을 고른다.
 // 순위: Edge의 Natural/Online(신경망) > Chrome의 Google 한국의 > Mac·아이폰 Yuna(고음질 우선) > 그 밖의 한국어
-let KO=null;
+let KO=null;const BAD=new Set();   // BAD: 이번에 소리가 안 난 목소리(인터넷 목소리가 끊기는 경우) → 다음 목소리로 바꿔 읽는다
+let LAST='';try{LAST=localStorage.getItem('msb-voice-name')||''}catch(e){}   // 지난번에 잘 나온 목소리를 먼저 써서 목소리가 바뀌지 않게
 const pickVoice=()=>{try{
- const vs=SS.getVoices().filter(v=>/^ko/i.test(v.lang));if(!vs.length)return;
- const score=v=>{const n=v.name;return /natural|neural/i.test(n)?6:/online/i.test(n)?5:/google/i.test(n)?4:/premium|enhanced|고음질|향상/i.test(n)?4:/yuna|유나|sora|seoyeon/i.test(n)?3:/heami/i.test(n)?0:1};
+ const vs=SS.getVoices().filter(v=>/^ko/i.test(v.lang)&&!BAD.has(v.name));if(!vs.length){KO=null;return}
+ const score=v=>{const n=v.name;return (n===LAST?10:0)+(/natural|neural/i.test(n)?6:/online/i.test(n)?5:/google/i.test(n)?4:/premium|enhanced|고음질|향상/i.test(n)?4:/yuna|유나|sora|seoyeon/i.test(n)?3:/heami/i.test(n)?0:1)};
  KO=vs.sort((a,b)=>score(b)-score(a))[0];
 }catch(e){}};
 if(SS){pickVoice();try{SS.addEventListener('voiceschanged',pickVoice)}catch(e){SS.onvoiceschanged=pickVoice}}
@@ -669,7 +670,13 @@ const say=i=>{if(!SS||!voiceOn)return;hush();const tok=++sayTok;const st=TOUR[i]
  const next=k=>{if(tok!==sayTok||k>=parts.length)return;const u=new SpeechSynthesisUtterance(parts[k]);u.lang='ko-KR';if(KO)u.voice=KO;
   const natural=KO&&/natural|neural|online/i.test(KO.name);u.rate=natural?1:0.95;u.pitch=natural?1.1:1.15; // 목소리 높이: 조금 더 어린 느낌(선생님 요청)
  
-  u.onend=()=>setTimeout(()=>next(k+1),120);u.onerror=()=>{};try{SS.speak(u)}catch(e){}};
+  // 소리가 시작되지 않거나(2.5초) 오류가 나면 그 목소리를 빼고 다른 한국어 목소리로 같은 문장을 다시 읽는다
+  let started=false,done=false;const fail=()=>{if(done||tok!==sayTok)return;done=true;if(KO){BAD.add(KO.name);pickVoice()}try{SS.cancel()}catch(e){}if(KO)setTimeout(()=>{if(tok===sayTok)next(k)},150)};
+  u.onstart=()=>{started=true;if(KO){LAST=KO.name;try{localStorage.setItem('msb-voice-name',KO.name)}catch(e){}}};
+  u.onend=()=>{if(done)return;done=true;setTimeout(()=>next(k+1),120)};
+  u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;fail()};
+  setTimeout(()=>{if(!started&&!done&&tok===sayTok&&!SS.speaking)fail()},2500);
+  try{SS.resume();SS.speak(u)}catch(e){fail()}};
  setTimeout(()=>next(0),60)};
 if(!SS)vBtn.hidden=true;else setV(voiceOn);
 vBtn.addEventListener('click',()=>setV(!voiceOn));
