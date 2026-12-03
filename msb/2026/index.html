@@ -92,6 +92,7 @@ details.sub{border:1.5px solid color-mix(in srgb,var(--t) 35%,var(--rule));borde
 .howto{display:block;width:100%;max-width:900px;margin:10px 0 4px;border-radius:10px;border:1px solid var(--rule);background:#e9ecf2}
 details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
 details.sub>summary h3{margin:0}
+.vbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:12px;background:#e53935;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap}
 .stog{font-size:13px;font-weight:600;border:1.5px solid var(--c);color:var(--c);border-radius:16px;padding:4px 12px;white-space:nowrap}
 .stog::after{content:"▼ 펼치기"}details.sub[open]>summary .stog::after{content:"▲ 접기"}
 details.sub[open]{padding-bottom:12px}
@@ -241,7 +242,7 @@ body>footer,footer{padding-bottom:84px}
     <tr><td>1/11(월)</td><td><label class="task"><input type="checkbox" id="t7"><span>보충지도·추가학습 출석부 제출</span></label></td><td>교사별 출석부 파일을 메신저로 이하연에게<div class="formbox"><button type="button" class="formbtn" data-url="files/supplement-attendance-form.xlsx" data-name="2학기 보충지도(추가학습)출석부(과목명_이름).xlsx">⬇ 보충지도(추가학습) 출석부 양식 받기 (엑셀)</button><small>파일 이름의 (과목명_이름)을 바꿔서 제출해요.</small><span class="formmsg" role="status"></span></div></td></tr>
    </tbody>
   </table>
-  <details class="sub" id="attend-box"><summary><h3 id="attend-check">과목별 출결현황 확인 방법 (예방지도 명단 작성)</h3><span class="stog" aria-hidden="true"></span></summary>
+  <details class="sub" id="attend-box"><summary><h3 id="attend-check">과목별 출결현황 확인 방법 (예방지도 명단 작성) <span class="vbadge" aria-label="동영상 있음">▶ 동영상</span></h3><span class="stog" aria-hidden="true"></span></summary>
   <p>예방지도 명단을 만들 때와 12/24 대상자를 확인할 때 이 화면을 봐요.</p>
   <video class="howto" controls playsinline preload="metadata" poster="files/attend-check-poster.jpg" aria-label="과목별 출결현황 확인 방법 안내 영상 (1번부터 9번까지 순서대로)">
    <source src="files/attend-check.mp4" type="video/mp4">
@@ -255,7 +256,7 @@ body>footer,footer{padding-bottom:84px}
   <p class="note">이 화면은 '교시별 출결마감' 자료 기준이라, 학생 반의 일출결 마감 상황에 따라 실제와 다르게 보일 수 있어요. 영상은 ▶를 눌러 보고, 오른쪽 아래 단추로 전체 화면으로 크게 볼 수 있어요.</p>
   </details>
 
-  <details class="sub" id="nice-box"><summary><h3 id="nice-steps">1/11(월) 나이스 이수처리 순서</h3><span class="stog" aria-hidden="true"></span></summary>
+  <details class="sub" id="nice-box"><summary><h3 id="nice-steps">1/11(월) 나이스 이수처리 순서 <span class="vbadge" aria-label="동영상 있음">▶ 동영상</span></h3><span class="stog" aria-hidden="true"></span></summary>
   <p>메뉴: [성적-성적처리-최소성취수준보장지도(추가학습)이수관리] 안의 탭 4개를 왼쪽부터 차례로 처리해요.</p>
   <video class="howto" controls playsinline preload="metadata" poster="files/nice-steps-poster.jpg" aria-label="1/11 나이스 이수처리 순서 안내 영상 (대상자 → 예외처리 → 이수관리 → 마감)">
    <source src="files/nice-steps.mp4" type="video/mp4">
