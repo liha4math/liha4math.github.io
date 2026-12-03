@@ -88,7 +88,8 @@ summary h2 em{font-style:normal;color:var(--c)}
 summary .lead{grid-column:1;color:var(--quiet);font-size:15px}
 summary .tog{grid-row:1/span 2;grid-column:2;font-size:14px;font-weight:600;border:1.5px solid var(--c);color:var(--c);border-radius:20px;padding:6px 14px;white-space:nowrap}
 summary .tog::after{content:" 펼치기"}details[open] summary .tog::after{content:" 접기"}
-details.sub{border:1.5px solid var(--rule);border-radius:10px;margin:22px 0 0;padding:0 14px}
+details.sub{border:1.5px solid color-mix(in srgb,var(--t) 35%,var(--rule));border-radius:10px;margin:22px 0 0;padding:0 14px;background:color-mix(in srgb,var(--t) 10%,var(--bg))} /* 접는 칸 바탕색 */
+.howto{display:block;width:100%;max-width:900px;margin:10px 0 4px;border-radius:10px;border:1px solid var(--rule);background:#e9ecf2}
 details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
 details.sub>summary h3{margin:0}
 .stog{font-size:13px;font-weight:600;border:1.5px solid var(--c);color:var(--c);border-radius:16px;padding:4px 12px;white-space:nowrap}
@@ -231,8 +232,8 @@ body>footer,footer{padding-bottom:84px}
   <table class="stack">
    <thead><tr><th>날짜</th><th>할 일</th><th>어디서 · 어떻게</th></tr></thead>
    <tbody>
-    <tr><td>12/16(수)</td><td><label class="task"><input type="checkbox" id="t1"><span>예방지도 출석부 제출</span></label></td><td><b>제출 전에 예방지도 대상 학생이 모두 들어갔는지 한 번 더 확인해요.</b> 교사별 파일을 메신저로 교수연구부 이하연에게<br><button type="button" class="jump" data-jump="attend-check" data-mark="ac1,ac2,ac3">↓ 과목별 출결현황 확인 방법 (명단 작성)</button><div class="formbox"><button type="button" class="formbtn" data-url="files/prevention-attendance-form.zip" data-name="2학기 예방지도 출석부(과목명_이름).zip">⬇ 예방지도 출석부 양식 받기 (압축 파일)</button><small>압축(zip)을 풀면 입력 보호 매크로가 든 엑셀 양식(xlsm)이 나와요. 파일 이름의 (과목명_이름)을 바꿔서 제출해요. 엑셀에서 열 때 위쪽 노란 줄의 [콘텐츠 사용]을 눌러 주세요.</small><span class="formmsg" role="status"></span></div></td></tr>
-    <tr><td>12/24(목)</td><td><label class="task"><input type="checkbox" id="t2"><span>대상자 확인</span></label></td><td>나이스 [최소성취수준보장지도(추가학습)대상자] 탭에서 {지필/수행 학업 성취율 현황}·{과목별출결현황} 버튼으로 대상자를 확인만 해요. {대상자가져오기}는 1/11에 눌러요.<br><small class="hint"><b>대상자 확인(학업성취율)은 12/23 성적 담당의 &lt;성적산출 전체마감&gt;(달력 4번)이 끝난 뒤에 확인해요.</b> 출결현황이 조회되지 않으면 수업한 날의 교시·일·월 출결마감이 됐는지 확인해요.</small><br><button type="button" class="jump" data-jump="attend-check" data-mark="ac1,ac2,ac3">↓ 과목별 출결현황 확인 방법</button></td></tr>
+    <tr><td>12/16(수)</td><td><label class="task"><input type="checkbox" id="t1"><span>예방지도 출석부 제출</span></label></td><td><b>제출 전에 예방지도 대상 학생이 모두 들어갔는지 한 번 더 확인해요.</b> 교사별 파일을 메신저로 교수연구부 이하연에게<br><button type="button" class="jump" data-jump="attend-check" data-mark="ac1,ac2,ac3,ac4">↓ 과목별 출결현황 확인 방법 (명단 작성)</button><div class="formbox"><button type="button" class="formbtn" data-url="files/prevention-attendance-form.zip" data-name="2학기 예방지도 출석부(과목명_이름).zip">⬇ 예방지도 출석부 양식 받기 (압축 파일)</button><small>압축(zip)을 풀면 입력 보호 매크로가 든 엑셀 양식(xlsm)이 나와요. 파일 이름의 (과목명_이름)을 바꿔서 제출해요. 엑셀에서 열 때 위쪽 노란 줄의 [콘텐츠 사용]을 눌러 주세요.</small><span class="formmsg" role="status"></span></div></td></tr>
+    <tr><td>12/24(목)</td><td><label class="task"><input type="checkbox" id="t2"><span>대상자 확인</span></label></td><td>나이스 [최소성취수준보장지도(추가학습)대상자] 탭에서 {지필/수행 학업 성취율 현황}·{과목별출결현황} 버튼으로 대상자를 확인만 해요. {대상자가져오기}는 1/11에 눌러요.<br><small class="hint"><b>대상자 확인(학업성취율)은 12/23 성적 담당의 &lt;성적산출 전체마감&gt;(달력 4번)이 끝난 뒤에 확인해요.</b> 출결현황이 조회되지 않으면 수업한 날의 교시·일·월 출결마감이 됐는지 확인해요.</small><br><button type="button" class="jump" data-jump="attend-check" data-mark="ac1,ac2,ac3,ac4">↓ 과목별 출결현황 확인 방법</button></td></tr>
     <tr><td>12/24(목) 오전까지</td><td><label class="task"><input type="checkbox" id="t8"><span>교과별 협의록 제출</span></label></td><td>대상자 명단과 지도 방법을 담은 교과별 협의록을 12/24(목) 오전까지 제출해요.<br><small class="hint"><b>1/11(월)에 나이스 처리를 할 수 없으면 12/24(목) 전에 성적 담당에게 알려요.</b> 방학 중 대신 처리할 사람을 학관위에서 함께 심의해요.</small><div class="formbox"><button type="button" class="formbtn" data-url="files/plan-meeting-form.hwpx" data-name="2학기 보충지도(추가학습) 계획 협의록(교과명).hwpx">⬇ 교과별 협의록 양식 받기 (한글)</button><small>한글(hwpx) 파일이에요. 파일 이름의 (교과명)을 바꾸고, 대상 학생 명단과 지도 계획을 채워 제출해요. "이 부분은 수정금지"라고 적힌 칸은 고치지 않아요.</small><span class="formmsg" role="status"></span></div></td></tr>
     <tr><td>12/29(화)~1/5(화)</td><td><label class="task"><input type="checkbox" id="t3"><span>보충지도·추가학습 실시</span></label></td><td>보충지도는 대면 1회 이상, 추가학습은 온라인 과제도 가능</td></tr>
     <tr><td>1/5(화) 13:10~14:00</td><td><label class="task"><input type="checkbox" id="t4"><span>학기별 과목출결마감</span></label></td><td>[교과담임-학적-출결관리-과목별출결관리-학기별과목출결마감(창체제외)]에서 강의실별 &lt;학기별과목마감&gt;</td></tr>
@@ -242,12 +243,16 @@ body>footer,footer{padding-bottom:84px}
   </table>
   <details class="sub" id="attend-box"><summary><h3 id="attend-check">과목별 출결현황 확인 방법 (예방지도 명단 작성)</h3><span class="stog" aria-hidden="true"></span></summary>
   <p>예방지도 명단을 만들 때와 12/24 대상자를 확인할 때 이 화면을 봐요.</p>
+  <video class="howto" controls playsinline preload="metadata" poster="files/attend-check-poster.jpg" aria-label="과목별 출결현황 확인 방법 안내 영상 (1번부터 9번까지 순서대로)">
+   <source src="files/attend-check.mp4" type="video/mp4">
+  </video>
   <ol class="steps">
-   <li id="ac1"><b>메뉴 열기</b> — 나이스 [교과담임] → [성적처리] → [최소성취수준보장지도(추가학습)이수관리]로 가요. 위쪽 &lt;조회&gt;는 누르지 않고, 바로 &lt;과목별출결현황&gt;을 눌러요.<button type="button" class="shot" data-src="files/att1.jpg" aria-label="1단계 화면 크게 보기"><img src="files/att1.jpg" alt="최소성취수준보장지도(추가학습)이수관리 화면에서 과목별출결현황 단추 위치" loading="lazy"></button></li>
-   <li id="ac2"><b>과목 고르고 조회</b> — 과목별출결현황 창에서 과목을 고르고 &lt;조회&gt;를 눌러요.<button type="button" class="shot" data-src="files/att2.jpg" aria-label="2단계 화면 크게 보기"><img src="files/att2.jpg" alt="과목별출결현황 창의 과목 선택과 조회 단추" loading="lazy"></button></li>
-   <li id="ac3"><b>충족 여부 확인</b> — '현재 수업시수 기준 충족 여부'가 '충족'이 아닌 학생(예: -7)은 예방지도 출석부에 명단을 추가하고 지도해요.<button type="button" class="shot" data-src="files/att3.jpg" aria-label="3단계 화면 크게 보기"><img src="files/att3.jpg" alt="현재 수업시수 기준 충족 여부 칸에 -7이 표시된 학생" loading="lazy"></button></li>
+   <li id="ac1"><b>메뉴 열기</b> — ① [교과담임] → ② [성적처리] → ③ [최소성취수준보장지도(추가학습)이수관리]를 눌러요.</li>
+   <li id="ac2"><b>대상자 탭에서 과목별출결현황 열기</b> — ④ [최소성취수준보장지도(추가학습)대상자] 탭에서 ⑤ 위쪽 &lt;조회&gt;는 누르지 않고, 바로 &lt;과목별출결현황&gt;을 눌러요.</li>
+   <li id="ac3"><b>과목 고르고 조회</b> — ⑥ 과목별출결현황 창에서 [과목]을 고르고 ⑦ 창 안의 &lt;조회&gt;를 눌러요.</li>
+   <li id="ac4"><b>충족 여부 확인</b> — ⑧ '현재 수업시수 기준 충족 여부' 칸에서 ⑨ '충족'이 아닌 학생(예: -7)은 예방지도 출석부에 명단을 추가하고 지도해요.</li>
   </ol>
-  <p class="note">이 화면은 '교시별 출결마감' 자료 기준이라, 학생 반의 일출결 마감 상황에 따라 실제와 다르게 보일 수 있어요. 그림을 누르면 크게 볼 수 있어요.</p>
+  <p class="note">이 화면은 '교시별 출결마감' 자료 기준이라, 학생 반의 일출결 마감 상황에 따라 실제와 다르게 보일 수 있어요. 영상은 ▶를 눌러 보고, 오른쪽 아래 단추로 전체 화면으로 크게 볼 수 있어요.</p>
   </details>
 
   <details class="sub" id="nice-box"><summary><h3 id="nice-steps">1/11(월) 나이스 이수처리 순서</h3><span class="stog" aria-hidden="true"></span></summary>
