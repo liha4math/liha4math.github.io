@@ -524,7 +524,11 @@ for(const fBtn of document.querySelectorAll('.formbox [data-url]'))fBtn.addEvent
  if(!window.claude){
   // 일반 웹(GitHub Pages)에서는 같은 사이트의 파일이라 바로 내려받기가 된다.
   // 파일 자체 이름도 안내 이름과 같게 올려 두어, download 이름을 무시하는 브라우저(아이폰 사파리의 엑셀 미리보기 등)에서도 이름이 바뀌지 않게 한다
-  const a=document.createElement('a');a.href=encodeURI(url);a.setAttribute('download',name);document.body.appendChild(a);a.click();a.remove();
+  // 엑셀·한글 파일이 브라우저 안에서 바로 열리지(미리보기·실행) 않도록, 파일을 받아 '이진 파일'로 바꿔서 저장시킨다
+  let href=encodeURI(url),tmp=null;
+  try{const r=await fetch(href);if(r.ok){tmp=URL.createObjectURL(new Blob([await r.blob()],{type:'application/octet-stream'}));href=tmp}}catch(e){}
+  const a=document.createElement('a');a.href=href;a.setAttribute('download',name);a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  if(tmp)setTimeout(()=>URL.revokeObjectURL(tmp),60000);
   fSay(name.endsWith('.zip')?'내려받기를 시작했어요. 압축을 풀면 xlsm 양식이 나와요.':name.endsWith('.hwpx')?'내려받기를 시작했어요. 한글로 열어 사용하세요.':'내려받기를 시작했어요. 엑셀로 열어 사용하세요.');
   return;
  }
