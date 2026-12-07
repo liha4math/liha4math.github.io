@@ -510,7 +510,11 @@ for(const b of lgBtns)b.addEventListener('click',()=>{const f=b.dataset.f;
  else setRole(document.body.dataset.role===f&&!document.body.dataset.sub?'':f,false);
  syncLg()});
 for(const b of btns)b.addEventListener('click',()=>{const r=b.dataset.r;setRole(r,true);const id=secs[r];try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}});
-const fromHash=()=>{const h=location.hash.slice(1);const r=h==='teacher'?'t':h==='homeroom'?'h':h==='staff'?'a':'';if(r){setRole(r,true)}};
+const fromHash=()=>{const h=location.hash.slice(1);const r=h==='teacher'?'t':h==='homeroom'?'h':h==='staff'?'a':'';if(r){setRole(r,true);return}
+ // #attend-check, #nice-steps: 단계별 애니메이션 칸을 바로 펼쳐서 보여 준다(연수·메신저 공유용 바로가기)
+ const box={'attend-check':'attend-box','nice-steps':'nice-box'}[h];if(!box)return;
+ const b=document.getElementById(box);if(!b)return;const d=b.parentElement.closest('details');if(d)d.open=true;b.open=true;
+ setTimeout(()=>b.scrollIntoView({behavior:'auto',block:'start'}),60)};
 fromHash();addEventListener('hashchange',fromHash);
 const zoom=document.getElementById('zoom'),zImg=zoom.querySelector('img');let zFrom=null;
 for(const b of document.querySelectorAll('.shot'))b.addEventListener('click',()=>{zImg.src=b.dataset.src;zImg.alt=b.querySelector('img').alt;zFrom=b;zoom.classList.add('on');zoom.querySelector('button').focus()});
