@@ -103,7 +103,7 @@ details.sub{border:1.5px solid color-mix(in srgb,var(--t) 35%,var(--rule));borde
 .cs-bar button{font:700 14px var(--ff);min-height:40px;padding:0 16px;border-radius:20px;border:2px solid var(--t);background:var(--bg);color:var(--ink);cursor:pointer}
 .cs-bar .cs-next{background:var(--t);color:#fff}.cs-bar button:disabled{opacity:.4;cursor:default}.cs-bar .cs-full{margin-left:auto;border-color:var(--rule)}
 .cs-n{min-width:56px;text-align:center;font-weight:700;color:var(--quiet)}
-.clickshow:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#111;padding:12px;max-width:none}.clickshow:fullscreen .howto{max-height:calc(100vh - 80px);object-fit:contain;border:0}.clickshow:fullscreen .cs-bar{justify-content:center}.clickshow:fullscreen .cs-bar button{background:#222;color:#fff}.clickshow:fullscreen .cs-next{background:var(--t)}
+.clickshow:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#111;padding:12px;max-width:none}.clickshow:fullscreen .howto{width:100%;height:calc(100vh - 84px);max-width:none;max-height:none;object-fit:contain;border:0;border-radius:0;background:#111}.clickshow:fullscreen .cs-full{margin-left:16px}.clickshow:fullscreen .cs-bar{justify-content:center}.clickshow:fullscreen .cs-bar button{background:#222;color:#fff}.clickshow:fullscreen .cs-next{background:var(--t)}.clickshow:fullscreen .cs-n{color:#ddd}
 details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
 details.sub>summary h3{margin:0}
 .vbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:12px;background:#e53935;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap}
@@ -467,7 +467,13 @@ for(const cs of document.querySelectorAll('.clickshow')){
  v.addEventListener('loadedmetadata',()=>show(k),{once:true});if(v.readyState>=1)show(0);
  v.addEventListener('click',next);nextB.addEventListener('click',next);prevB.addEventListener('click',prev);
  cs.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
- if(cs.requestFullscreen){fullB.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():cs.requestFullscreen().catch(()=>{})})}else fullB.hidden=true;
+ // 크게 보기: 화면 전체에 영상을 가운데·최대 크기로(가로 900px 제한 해제). 크게 보는 중에는 단추가 '작게 보기'로 바뀜
+ const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const goFs=cs.requestFullscreen?()=>cs.requestFullscreen():cs.webkitRequestFullscreen?()=>cs.webkitRequestFullscreen():null;
+ const exitFs=()=>(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+ if(goFs){fullB.addEventListener('click',()=>{try{const r=fsEl()?exitFs():goFs();if(r&&r.catch)r.catch(()=>{})}catch(e){}});
+  const fsUi=()=>{fullB.textContent=fsEl()===cs?'✕ 작게 보기':'⛶ 크게 보기';cs.focus({preventScroll:true})};
+  document.addEventListener('fullscreenchange',fsUi);document.addEventListener('webkitfullscreenchange',fsUi)}else fullB.hidden=true;
  const box=cs.closest('details');if(box)box.addEventListener('toggle',()=>{if(box.open)show(0);else halt()});
  ui()}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
