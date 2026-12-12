@@ -227,6 +227,9 @@ body>footer,footer{padding-bottom:84px}
  .cs-bar .cs-next:not(:disabled):hover,.formbtn:hover,.tour-top:hover{filter:brightness(1.08)}
 }
 @media (hover:hover) and (prefers-reduced-motion:reduce){button:not(:disabled):hover,button:not(:disabled):active{transform:none}}
+.cs-stage{position:relative}.cs-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:10px;border:1px solid var(--rule);background:#e9ecf2;cursor:pointer}
+.cs-still.fade{animation:csfade .25s ease}@keyframes csfade{from{opacity:.35}to{opacity:1}}@media(prefers-reduced-motion:reduce){.cs-still.fade{animation:none}}
+.clickshow:fullscreen .cs-still{border:0;border-radius:0;background:#111}
 </style>
 </head>
 <body>
@@ -268,7 +271,7 @@ body>footer,footer{padding-bottom:84px}
   </table>
   <details class="sub" id="attend-box"><summary><h3 id="attend-check">과목별 출결현황 확인 방법 (예방지도 명단 작성) <span class="vbadge" aria-label="단계별 애니메이션 있음">▶ 애니메이션</span></h3><span class="stog" aria-hidden="true"></span></summary>
   <p>예방지도 명단을 만들 때와 12/24 대상자를 확인할 때 이 화면을 봐요.</p>
-  <div class="clickshow" tabindex="0" data-stops="[0.6, 5.0, 9.3, 13.6, 17.9, 21.8, 26.1, 29.3, 33.3, 37.6, 40.8, 44.8, 48.7, 53.8, 59.3, 63.3]" data-starts="[0.0, 2.4, 6.7, 11.0, 15.3, 19.2, 23.5, 27.8, 30.7, 35.0, 39.3, 42.2, 46.1, 51.2, 56.7, 61.8]" aria-label="과목별 출결현황 확인 방법 단계별 안내 — 화면이나 [다음]을 누르면 한 단계씩 넘어가요">
+  <div class="clickshow" data-steps="files/steps/attend-check" tabindex="0" data-stops="[0.6, 5.0, 9.3, 13.6, 17.9, 21.8, 26.1, 29.3, 33.3, 37.6, 40.8, 44.8, 48.7, 53.8, 59.3, 63.3]" data-starts="[0.0, 2.4, 6.7, 11.0, 15.3, 19.2, 23.5, 27.8, 30.7, 35.0, 39.3, 42.2, 46.1, 51.2, 56.7, 61.8]" aria-label="과목별 출결현황 확인 방법 단계별 안내 — 화면이나 [다음]을 누르면 한 단계씩 넘어가요">
    <video class="howto" playsinline muted preload="auto" poster="files/attend-check-poster.jpg"><source src="files/attend-check.mp4?v=2" type="video/mp4"></video>
    <div class="cs-bar"><button type="button" class="cs-prev">◀ 이전</button><span class="cs-n" aria-live="polite"></span><button type="button" class="cs-next">다음 ▶</button><button type="button" class="cs-full">⛶ 크게 보기</button></div>
   </div>
@@ -283,7 +286,7 @@ body>footer,footer{padding-bottom:84px}
 
   <details class="sub" id="target-box"><summary><h3 id="target-check">12/24(목) 대상자 확인 방법 <span class="vbadge" aria-label="단계별 애니메이션 있음">▶ 애니메이션</span></h3><span class="stog" aria-hidden="true"></span></summary>
   <p>12/23 성적 담당의 &lt;성적산출 전체마감&gt;이 끝난 뒤, [성적-성적처리-최소성취수준보장지도(추가학습)이수관리]의 [최소성취수준보장지도(추가학습)대상자] 탭에서 확인만 해요.</p>
-  <div class="clickshow" tabindex="0" data-stops="[0.6, 5.1, 9.3, 13.5, 17.7, 21.9, 25.7, 29.9, 34.7, 39.333, 43.533, 47.733, 52.733, 57.533, 61.033]" data-starts="[0.0, 2.6, 6.8, 11.0, 15.2, 19.4, 23.2, 27.4, 32.2, 36.4, 41.033, 45.233, 50.233, 55.033, 59.633]" aria-label="12/24 대상자 확인 방법 단계별 안내 — 화면이나 [다음]을 누르면 한 단계씩 넘어가요">
+  <div class="clickshow" data-steps="files/steps/target-check" tabindex="0" data-stops="[0.6, 5.1, 9.3, 13.5, 17.7, 21.9, 25.7, 29.9, 34.7, 39.333, 43.533, 47.733, 52.733, 57.533, 61.033]" data-starts="[0.0, 2.6, 6.8, 11.0, 15.2, 19.4, 23.2, 27.4, 32.2, 36.4, 41.033, 45.233, 50.233, 55.033, 59.633]" aria-label="12/24 대상자 확인 방법 단계별 안내 — 화면이나 [다음]을 누르면 한 단계씩 넘어가요">
    <video class="howto" playsinline muted preload="auto" poster="files/target-check-poster.jpg"><source src="files/target-check.mp4" type="video/mp4"></video>
    <div class="cs-bar"><button type="button" class="cs-prev">◀ 이전</button><span class="cs-n" aria-live="polite"></span><button type="button" class="cs-next">다음 ▶</button><button type="button" class="cs-full">⛶ 크게 보기</button></div>
   </div>
@@ -297,7 +300,7 @@ body>footer,footer{padding-bottom:84px}
   </details>
   <details class="sub" id="nice-box"><summary><h3 id="nice-steps">1/11(월) 나이스 이수처리 순서 <span class="vbadge" aria-label="단계별 애니메이션 있음">▶ 애니메이션</span></h3><span class="stog" aria-hidden="true"></span></summary>
   <p>메뉴: [성적-성적처리-최소성취수준보장지도(추가학습)이수관리] 안의 탭 4개를 왼쪽부터 차례로 처리해요.</p>
-  <div class="clickshow" tabindex="0" data-stops="[0.6, 5.1, 9.3, 13.1, 17.3, 20.7, 25.333, 29.533, 33.333, 37.967, 42.167, 45.167, 48.967, 53.6, 57.8, 61.2, 65.4]" data-starts="[0.0, 2.6, 6.8, 10.6, 14.8, 19.0, 22.4, 27.033, 30.833, 35.033, 39.667, 43.467, 46.467, 50.667, 55.3, 59.5, 62.9]" aria-label="1/11 나이스 이수처리 순서 단계별 안내 — 화면이나 [다음]을 누르면 한 단계씩 넘어가요">
+  <div class="clickshow" data-steps="files/steps/nice-steps" tabindex="0" data-stops="[0.6, 5.1, 9.3, 13.1, 17.3, 20.7, 25.333, 29.533, 33.333, 37.967, 42.167, 45.167, 48.967, 53.6, 57.8, 61.2, 65.4]" data-starts="[0.0, 2.6, 6.8, 10.6, 14.8, 19.0, 22.4, 27.033, 30.833, 35.033, 39.667, 43.467, 46.467, 50.667, 55.3, 59.5, 62.9]" aria-label="1/11 나이스 이수처리 순서 단계별 안내 — 화면이나 [다음]을 누르면 한 단계씩 넘어가요">
    <video class="howto" playsinline muted preload="auto" poster="files/nice-steps-poster.jpg?v=2"><source src="files/nice-steps.mp4?v=2" type="video/mp4"></video>
    <div class="cs-bar"><button type="button" class="cs-prev">◀ 이전</button><span class="cs-n" aria-live="polite"></span><button type="button" class="cs-next">다음 ▶</button><button type="button" class="cs-full">⛶ 크게 보기</button></div>
   </div>
@@ -458,28 +461,41 @@ const nbDom=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
   if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));tn.replaceWith(f)}};
 nbDom(document.body);
 // 클릭해서 넘기는 단계별 안내(PPT 애니메이션처럼): 누를 때마다 다음 멈춤 지점까지만 영상이 움직이고 멈춘다
+// 아이폰·아이패드(사파리)는 영상을 미리 불러오지 않고 넘기기·되감기가 불안정해서, 단계별 정지 화면(files/steps/이름/00.jpg…)을 넘기는 방식으로 보여 준다
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 for(const cs of document.querySelectorAll('.clickshow')){
  // stops: 각 단계가 다 보이는 멈춤 시각, starts: 각 단계 장면이 시작되는 시각(앞 단계의 머무는 시간을 건너뛰어 누르자마자 움직이게)
  const v=cs.querySelector('video'),stops=JSON.parse(cs.dataset.stops),starts=JSON.parse(cs.dataset.starts||'[]'),last=stops.length-1;
  const nEl=cs.querySelector('.cs-n'),prevB=cs.querySelector('.cs-prev'),nextB=cs.querySelector('.cs-next'),fullB=cs.querySelector('.cs-full');
- const lessMove=matchMedia('(prefers-reduced-motion: reduce)').matches;let k=0,raf=0,playing=false,guard=0;
+ const lessMove=matchMedia('(prefers-reduced-motion: reduce)').matches;let k=0,raf=0,playing=false,guard=0,watch=0,imgMode=false;
  const RATE=1.6;   // 한 단계 움직임을 1.6배 빠르게(빨리 눌러도 따라오게)
+ // 정지 화면 모드용: 영상을 감싸는 틀 + 그 위에 겹치는 그림
+ const stage=document.createElement('div');stage.className='cs-stage';v.before(stage);stage.appendChild(v);
+ const still=document.createElement('img');still.className='cs-still';still.alt='';still.hidden=true;stage.appendChild(still);
+ const dir=(cs.dataset.steps||'')+'/',pad=n=>String(n).padStart(2,'0');
+ const preload=n=>{if(n<=last){const im=new Image();im.src=dir+pad(n)+'.jpg'}};
  const ui=()=>{nEl.textContent=`${k+1} / ${stops.length}`;prevB.disabled=k===0&&!playing;nextB.textContent=k===last?'처음부터 ↺':'다음 ▶'};
  const seek=t=>{try{v.currentTime=t}catch(e){}};
- const halt=()=>{cancelAnimationFrame(raf);clearTimeout(guard);playing=false;try{v.pause()}catch(e){}};
- const show=i=>{halt();k=i;seek(stops[k]);ui()};
+ const halt=()=>{cancelAnimationFrame(raf);clearTimeout(guard);clearTimeout(watch);playing=false;try{v.pause()}catch(e){}};
+ const show=i=>{halt();k=i;if(imgMode){still.classList.remove('fade');void still.offsetWidth;still.src=dir+pad(k)+'.jpg';still.classList.add('fade');preload(k+1)}else seek(stops[k]);ui()};
+ const toImg=()=>{if(imgMode||!cs.dataset.steps)return;halt();imgMode=true;still.hidden=false;v.style.visibility='hidden';show(k)};
  const next=()=>{
+  if(imgMode){show(k===last?0:k+1);return}
   if(playing)show(k);   // 움직이는 중에 또 누르면 그 단계는 바로 끝내고 곧장 다음 단계를 시작(누른 횟수만큼 넘어감)
   if(k===last){show(0);return}
   const from=starts[k+1]??stops[k],to=stops[k+1];k++;
   if(lessMove){show(k);return}
-  playing=true;ui();seek(Math.max(from,0));v.playbackRate=RATE;
-  const p=v.play();if(p)p.catch(()=>show(k));
-  guard=setTimeout(()=>{if(playing)show(k)},(to-from)/RATE*1000+2000);   // 영상이 멈춰 버려도 다음 단계는 보이게
-  const tick=()=>{if(v.currentTime>=to-0.04||v.ended){show(k);return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+  playing=true;ui();const t0=v.currentTime;
+  const run=()=>{seek(Math.max(from,0));v.playbackRate=RATE;
+   guard=setTimeout(()=>{if(playing)show(k)},(to-from)/RATE*1000+2000);   // 영상이 멈춰 버려도 다음 단계는 보이게
+   const tick=()=>{if(v.currentTime>=to-0.04||v.ended){show(k);return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+  const p=v.play();   // 누른 순간에 재생을 시작해야 브라우저가 허락한다
+  if(v.readyState>=2)run();else{if(p&&p.then)p.then(()=>{if(playing)run()}).catch(()=>{});else v.addEventListener('playing',()=>{if(playing)run()},{once:true})}
+  if(p&&p.catch)p.catch(()=>toImg());   // 재생이 막히면 정지 화면 모드로
+  watch=setTimeout(()=>{if(playing&&(v.paused||v.readyState<2||Math.abs(v.currentTime-t0)<0.01))toImg()},2500)};   // 2.5초가 지나도 영상이 안 움직이면 정지 화면 모드로
  const prev=()=>{if(playing){show(Math.max(k-1,0));return}if(k>0)show(k-1)};
- v.addEventListener('loadedmetadata',()=>show(k),{once:true});if(v.readyState>=1)show(0);
- v.addEventListener('click',next);nextB.addEventListener('click',next);prevB.addEventListener('click',prev);
+ v.addEventListener('loadedmetadata',()=>{if(!imgMode)show(k)},{once:true});if(v.readyState>=1)show(0);
+ for(const el of [v,still])el.addEventListener('click',next);nextB.addEventListener('click',next);prevB.addEventListener('click',prev);
  cs.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
  // 크게 보기: 화면 전체에 영상을 가운데·최대 크기로(가로 900px 제한 해제). 크게 보는 중에는 단추가 '작게 보기'로 바뀜
  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -489,6 +505,7 @@ for(const cs of document.querySelectorAll('.clickshow')){
   const fsUi=()=>{fullB.textContent=fsEl()===cs?'✕ 작게 보기':'⛶ 크게 보기';cs.focus({preventScroll:true})};
   document.addEventListener('fullscreenchange',fsUi);document.addEventListener('webkitfullscreenchange',fsUi)}else fullB.hidden=true;
  const box=cs.closest('details');if(box)box.addEventListener('toggle',()=>{if(box.open)show(0);else halt()});
+ if(IOS)toImg();
  ui()}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let hereT;
